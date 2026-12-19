@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>陶仙居 · #18 店主语音记账与备料建议</title>
+<script>/* 浅色 / 深色双主题：首次跟随系统偏好，手动选择保存在本机 localStorage。只改外观，不读写账目。 */
+(function(){'use strict';var KEY='taoxianju18-theme',root=document.documentElement,mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+function stored(){try{var v=localStorage.getItem(KEY);return v==='light'||v==='dark'?v:null}catch(e){return null}}
+function label(){var d=root.dataset.theme==='dark',b=document.querySelectorAll('[data-theme-toggle]');for(var i=0;i<b.length;i++){b[i].textContent=d?'☀ 浅色':'☾ 深色';b[i].setAttribute('aria-label',d?'切换到浅色主题':'切换到深色主题');b[i].title=d?'切换到浅色主题':'切换到深色主题'}}
+function set(m,save){root.dataset.theme=m;if(save){try{localStorage.setItem(KEY,m)}catch(e){}}label()}
+set(stored()||(mq&&mq.matches?'dark':'light'),false);
+if(mq&&mq.addEventListener)mq.addEventListener('change',function(e){if(!stored())set(e.matches?'dark':'light',false)});
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-theme-toggle]'):null;if(!t)return;e.preventDefault();set(root.dataset.theme==='dark'?'light':'dark',true)});
+document.addEventListener('DOMContentLoaded',label);})();</script>
 <style>
 :root{--ink:#17393a;--teal:#123f40;--sub:#5d706b;--paper:#f5f3ed;--stroke:#dedfd6;--line:#eef0ea;--red:#bc3b21;--peach:#fff0e2;--mint:#e3f2e9;--serif:'Noto Serif SC','Songti SC','SimSun',serif}
 *{box-sizing:border-box}html,body{height:100%}
@@ -120,6 +129,47 @@ details{border:1px solid var(--stroke);border-radius:10px;padding:10px 12px;marg
   .steps{flex-wrap:wrap}.steps li{flex:1 1 40%}
   th,td{padding:8px 5px;font-size:13px}
 }
+/* 浅色 / 深色双主题：仅 html[data-theme="dark"] 时覆盖配色，不改布局与业务 */
+html[data-theme="dark"]{color-scheme:dark;--ink:#E7EFEA;--teal:#63C7BA;--sub:#94A9A3;--paper:#111A19;--stroke:#2C3C3B;--line:#243332;--red:#E2604A;--peach:#3A2A20;--mint:#16332F;background:#111A19}
+html[data-theme="dark"] body{background:#111A19;color:var(--ink)}
+html[data-theme="dark"] .side{background:#0C2728}
+html[data-theme="dark"] .card{background:#1B2726}
+html[data-theme="dark"] .btn{background:#1F2E2C}
+html[data-theme="dark"] .btn.primary,
+html[data-theme="dark"] .seg button.on,
+html[data-theme="dark"] .subnav button.on{background:var(--teal);color:#06201E;border-color:var(--teal)}
+html[data-theme="dark"] .btn.hot{background:var(--red);color:#1B0703;border-color:var(--red)}
+html[data-theme="dark"] .seg,
+html[data-theme="dark"] .kpi,
+html[data-theme="dark"] .steps li,
+html[data-theme="dark"] .subnav{background:#1B2726}
+html[data-theme="dark"] .steps li.on{background:var(--mint);border-color:var(--teal);color:var(--teal)}
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] input[type=text],
+html[data-theme="dark"] input[type=number],
+html[data-theme="dark"] select,
+html[data-theme="dark"] details,
+html[data-theme="dark"] .bignums>div,
+html[data-theme="dark"] .modal-box{background:#141F1E;color:var(--ink)}
+html[data-theme="dark"] .mic{border-color:#5A2A22}
+html[data-theme="dark"] .tag.buy{background:#3A3428;color:#E5C48A}
+html[data-theme="dark"] .pill.warn{background:#3A2F18;color:#F0C674}
+html[data-theme="dark"] .pill.bad{background:#3A1F1A}
+html[data-theme="dark"] .pill.off{background:#2A3535;color:#A8B6B2}
+html[data-theme="dark"] .recon{border-color:#5A3F2C}
+html[data-theme="dark"] .formula{background:#1D2E2C}
+html[data-theme="dark"] .redline{border-color:#2D5248}
+html[data-theme="dark"] .tour{background:#0C2728}
+html[data-theme="dark"] .toast{background:#081211;color:#EAF2EE}
+html[data-theme="dark"] .kbd{background:#2A3A39}
+html[data-theme="dark"] .ax{fill:#94A9A3}
+html[data-theme="dark"] .gl{stroke:#2A3C3B}
+html[data-theme="dark"] [fill="#123f40"]{fill:#63C7BA}
+html[data-theme="dark"] [fill="#17393a"]{fill:#E7EFEA}
+html[data-theme="dark"] [fill="#df9127"]{fill:#E6A84E}
+html[data-theme="dark"] [stroke="#123f40"]{stroke:#63C7BA}
+html[data-theme="dark"] [stroke="#bc3b21"]{stroke:#E2604A}
+html[data-theme="dark"] [stroke="#df9127"]{stroke:#E6A84E}
 </style></head><body>
 <div class="app">
   <aside class="side">
@@ -143,6 +193,7 @@ details{border:1px solid var(--stroke);border-radius:10px;padding:10px 12px;marg
     <header class="top">
       <h1 id="title">工作台</h1>
       <div class="top-act">
+        <button class="btn sm ghost" id="themeToggle" type="button" data-theme-toggle>☾ 深色</button>
         <button class="btn sm ghost" id="tourBtn">导览</button>
         <button class="btn sm ghost" id="resetBtn">重置</button>
       </div>
