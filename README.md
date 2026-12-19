@@ -1,3 +1,47 @@
+
+# 陶仙居 · AI 餐饮经营助手（SAIG 2026 · #18 店主语音记账和备料建议 / #21 老顾客复购助手）
+
+> 一句话语音记账、自动出日报周报和备料依据；同时是店主的老顾客复购助手（会员、券包、核销、复购率）。
+
+## 一、评委速览
+
+| 检查项 | 状态 | 说明 |
+| --- | --- | --- |
+| 📱 手机适配 | ⚠️ 未专项验证 | 以桌面浏览器演示为主（`18-语音记账.html` / `模型联调版.html`） |
+| 🌗 白色 / 深色双主题 | ❌ 未做 | 未见浅/深界面主题切换 |
+| 🐙 提交到 GitHub | ✅ 达标 | 即本仓库（公开） |
+| 🧾 代码管理 | ✅ 达标 | Git 历史（本轮建仓并推送），`asr/` 内有 14 个测试脚本 |
+| 🤖 AI 模型声明 | ✅ 已写明 | 本地 **SenseVoice-Small** 离线语音转写（带标点）+ 本店词表纠错 + 本地规则解析；规则认不出时用 **DeepSeek**（`deepseek-*`，见 `模型接入与实测.md`） |
+| 🖥️ 前后端分离 | ✅ 达标 | 前端 `18-语音记账.html` / `交互提案.html`；后端 `ledger_server.mjs` + `backend/`（Node） |
+| 🗄️ 数据库 | ✅ 达标 | SQLite：`data/ledger.db`（账本，含 -wal/-shm） |
+| 🎬 演示视频 | ⚠️ 无视频 | `18号-演示台本.md` 台本 + `18号-一页说明.md` + `验收素材/` 截图数据 |
+
+## 二、项目亮点
+
+- **语音记账**：录音 → SenseVoice-Small 本地转写 → 词表纠错 → 规则解析出日期、收支、品项、数量、金额；规则认不出才走 DeepSeek，仍保留人工确认。
+- **日报周报 + 备料建议**：`prep/forecast.py` 给出备料计算依据；10 句首测与真人首测记录在 `验收素材/`。
+- **老顾客复购（#21）**：入会/退订一步完成、退订后零投递；积分与券核销、复购率统计、店主端会员复购明细与核销台。
+- `evidence/` 留有实测（`live.json`、`text-first.json`、`text-retest.json`）；`四单满分验收方案.md` 对齐四条验收标准。
+
+## 三、文件清单与说明
+
+| 文件 / 目录 | 说明 |
+| --- | --- |
+| `README.md` | 本文件 + 原说明 |
+| `18-语音记账.html` / `模型联调版.html` / `交互提案.html` | 语音记账主界面 / 接入模型联调版 / 交互提案原型 |
+| `18号-一页说明.md` / `18号-演示台本.md` / `四单满分验收方案.md` / `模型接入与实测.md` | 一页说明 / 演示台本 / 四单验收方案 / 模型实测 |
+| `ledger_server.mjs` / `backend/` | 后端：`server.mjs`、`biz.mjs`、`live.mjs`、`ui.js`、`tests.mjs`、`verify.mjs`、`text-benchmark.mjs`、`configure.ps1`、`credentials.mjs` |
+| `asr/` | 本地语音转写：`transcribe_local.py`、`parse_local.py`、`normalize_text.py`、`hotwords.json`、`deepseek_extract.mjs` 与 14 个测试脚本、`_test_audio/` 测试音频 |
+| `prep/forecast.py` | 备料预测（给出计算依据） |
+| `data/ledger.db` | SQLite 账本（含 -wal / -shm） |
+| `evidence/` | 实测证据：`live.json`、`text-first.json`、`text-retest.json`、`model.patch`、`rollback-copy.html` |
+| `验收素材/` | `30天账本.csv`、`会员订单.csv`、`会员边界.csv`、`语音题.csv`、`语音答案.csv`、`复算.py`、`用例说明.md` |
+| `启动18号.cmd` / `启动联调.cmd` / `ROLLBACK.sh` / `VERIFICATION.txt` | 启动、回滚与验证记录 |
+
+---
+
+<!-- ===== 以下为原 README 正文 ===== -->
+
 # 陶仙居 · AI 餐饮经营助手
 
 **产品与前端交互提案 01**　｜　SAIG · T03 小店与本地生活　｜　#17、#18、#19、#21，共 240 基础分
