@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="txj-session" content="__TXJ_SESSION__"><title>陶仙居 · AI 餐饮经营助手｜模型联调版</title>
+<style>
+:root{--ink:#17393a;--teal:#123f40;--sub:#5d706b;--paper:#f5f3ed;--stroke:#dedfd6;--red:#bc3b21;--peach:#fff0e2;--mint:#e3f2e9;--serif:'Noto Serif SC','Songti SC','SimSun',serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 'Microsoft YaHei','PingFang SC',sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button,a{touch-action:manipulation}
+button{background:none;border:0;cursor:pointer;font-weight:600;padding:0}button:disabled{opacity:.53;cursor:default}button:not(:disabled):active{transform:translateY(1px)}button:hover:not(:disabled){filter:brightness(.93)}button:focus-visible,a:focus-visible{outline:3px solid #df9127;outline-offset:3px}
+svg{display:block}a{color:#126562;text-underline-offset:3px}p,h1,h2,h3,h4{margin:0}p+p{margin-top:10px}h1{font:900 clamp(26px,2.6vw,35px)/1.18 var(--serif);letter-spacing:-.03em}h2{font-size:21px;line-height:1.35}h3{font-size:17px}small,.muted{color:var(--sub);font-size:13px;font-weight:400}
+.num{font-family:'Georgia',serif;font-variant-numeric:tabular-nums}strong.num{font-size:32px;font-weight:bold;line-height:1.2}.red{color:var(--red)}.row,.between,.center,.capsule,.btn,.iconbtn{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.center,.btn,.iconbtn{justify-content:center}.wrap{flex-wrap:wrap}.grow{flex:1}.gap6{gap:6px}.full{width:100%}
+header{background:#fffefb;border-bottom:1px solid var(--stroke)}
+.shell{width:min(1220px,94%);margin:auto}
+header .shell{min-height:74px;gap:24px}.brand{gap:12px}.seal{width:41px;height:41px;border-radius:11px 8px 10px 9px;background:var(--red);display:grid;place-items:center;color:#fff4da;font:700 29px/1 'KaiTi',var(--serif);outline:1px solid #ffe1bb;outline-offset:-4px;transform:rotate(-4deg)}
+.brand b{font:900 24px/1.15 var(--serif);letter-spacing:2px;display:block}.brand small{display:block;font-size:11px;letter-spacing:.045em;margin-top:2px}
+nav{display:flex;align-self:stretch;gap:clamp(18px,3vw,44px);white-space:nowrap}
+nav button{font-size:15px;color:var(--sub);display:flex;align-items:center;gap:8px;position:relative}
+nav .active{color:var(--red)}nav .active:after{content:'';height:3px;background:var(--red);position:absolute;bottom:0;left:0;right:0;border-radius:2px}
+.ic{width:19px;height:19px;flex-shrink:0}.iconbtn{height:38px;min-width:38px;padding:0 7px;border-radius:10px}.btn{font-size:14px;line-height:1.4;min-height:41px;padding:9px 15px;border:1px solid var(--stroke);border-radius:10px;background:#fff;gap:7px}.btn.mini{min-height:33px;font-size:13px;padding:6px 10px}.btn.hot{color:#fff;background:var(--red);border-color:var(--red)}.btn.dark{background:var(--teal);color:white;border-color:var(--teal)}.btn.warm{color:var(--red);background:#fff0e4;border-color:transparent}.btn.pale{background:var(--mint);border-color:transparent}
+.eyebrow{font:700 12px/1.5 'Microsoft YaHei',sans-serif;color:var(--red);letter-spacing:1.2px;display:flex;align-items:center;gap:9px;margin-bottom:8px}.eyebrow:before{content:'';width:19px;height:2px;background:currentColor}
+.intro{padding:27px 0 22px;align-items:flex-end}.intro p{color:var(--sub);font-size:14px;margin-top:8px}
+.board{display:grid;grid-template-columns:394px minmax(0,1fr);gap:22px;align-items:start}.panel{background:#fffefa;border:1px solid var(--stroke);border-radius:21px;box-shadow:0 3px 4px #22352c04,0 10px 27px #38291e05;overflow:hidden}.pad{padding:24px}.mast{background:#103d3d;color:#fff5dc;position:relative;isolation:isolate;overflow:hidden;padding:18px 20px 19px;min-height:129px}.mast .art{position:absolute;right:-7px;top:0;width:179px;height:140px;z-index:-1}.mast h2{font:900 28px/1.45 var(--serif);letter-spacing:1px;margin:5px 0 10px}.mast .label{letter-spacing:2px;color:#ffe2b3;font-size:12px;font-weight:600}
+.segment{display:inline-flex;align-items:center;background:#efeee8;border:1px solid #e6e6dd;border-radius:10px;padding:3px}.segment button{border-radius:7px;min-height:32px;min-width:58px;font-size:13px;padding:6px 12px;color:var(--sub)}.segment .sel{color:var(--teal);background:#fff;box-shadow:0 1px 3px #1622181c}.mast .segment{padding:2px;background:#ffffff12;border-color:#ffffff50;border-radius:8px}.mast .segment button{min-height:25px;padding:3px 11px;min-width:51px;color:#fff7e7;border-radius:5px}.mast .segment .sel{background:#fff3d9;color:var(--teal)}
+.mast .link{color:#fff5dc;font-size:13px;text-decoration:underline;text-underline-offset:3px}.menu{padding:13px 17px 16px}.ask{display:flex;color:#923918;border-radius:11px;gap:7px;align-items:center;background:#fbecdb;width:100%;padding:10px 11px;font-size:14px;text-align:left}.ask .ic:last-child{margin-left:auto;width:16px}
+.dish{min-height:98px;gap:12px;padding:12px 0;border-bottom:1px solid #ebeae3}.dish .pic{flex:0 0 76px;height:76px;overflow:hidden;border-radius:14px;background:#f3e9d6}.dish .pic svg{width:100%;height:100%}.dish:nth-child(3) .pic{background:#e4ede7}.dish:nth-child(4) .pic{background:#f7e8d8}.dish h3{font-size:16px}.dish small{font-size:12px;display:block;margin:1px 0 3px}.dish b{color:var(--red);font-size:17px}.dish b em{font-size:13px;font-style:normal}.dish .edit{font-size:12px;color:#49615e;text-decoration:underline;text-underline-offset:3px;padding:4px 8px}.circle{border:1px solid var(--stroke);width:32px;height:32px;border-radius:50%;background:#fff;display:inline-grid;place-items:center;font:21px/1 Arial;position:relative}.circle:after{content:'';position:absolute;inset:-6px}.circle.add{background:var(--red);color:#fff;border-color:transparent}.dish .sold{font-size:13px;padding:5px 6px;border-radius:6px;background:#efeee9;color:#6a6861}.off .pic{filter:grayscale(1);opacity:.52}
+.big .dish h3,.big .dish b{font-size:21px}.big .dish .edit,.big .dish small,.big .ask{font-size:16px}.big .circle{width:44px;height:44px}.big .dish .pic{flex-basis:62px;height:62px}.big .dish{gap:8px}.big .dish .row{flex-wrap:wrap}.checkout{border-radius:13px;background:var(--ink);color:white;margin-top:13px;padding:7px 7px 7px 14px;gap:10px}.checkout .btn{min-height:43px;background:#ffe2a9;color:#352e1c;border:none;font-size:15px;min-width:108px}.checkout .ic{color:#ffdfa6}.checkout strong{font-size:21px}.checkout .label{font-size:13px;color:#cee4df}
+.boardRight{display:flex;flex-direction:column;gap:15px}.kitchen{padding:20px;min-height:428px}.kitchen h2{font:800 23px var(--serif)}.kitchen .head{margin-bottom:20px}.kitchen .head .ic{width:25px;height:25px}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lane{border-radius:13px;background:var(--tint);padding:11px 10px 14px;min-height:310px;--hue:#a0561c;--tint:#f8efe0}.lane.l1{--hue:#126960;--tint:#e6efec}.lane.l2{--hue:#52674e;--tint:#eef1e8}.lane h3{color:var(--hue);font-size:15px;padding:0 5px 10px}.lane h3 b{font-size:13px}.dot{display:inline-block;height:8px;width:8px;background:var(--hue);border-radius:100%}
+.ticket{background:white;border-radius:9px;padding:14px 13px 13px;box-shadow:0 1px 4px #21393011;border:1px solid #00000007}.ticket.mine{outline:2px solid var(--red);outline-offset:-1px}.ticket+.ticket{margin-top:13px}.ticket .num{font:700 26px/1.15 Georgia;letter-spacing:-.5px}.ticket small{font-size:12px}.ticketTop{padding-bottom:12px;border-bottom:1px dashed #d9ddd3;margin-bottom:12px}.ticket .name{font-size:15px;line-height:1.5;align-items:baseline;gap:4px}.ticket .name b:last-child{white-space:nowrap}.ticket .note{font-size:13px;color:#903717;margin:5px 0 10px;line-height:1.45}.ticket .btn{margin-top:19px;min-height:38px;color:var(--hue);border-color:#e0e3dd}.ticket.mine .btn{background:var(--red);color:#fff;border-color:var(--red)}.tag{font-size:12px;font-weight:600;border-radius:6px;display:inline-flex;align-items:center;padding:3px 7px;background:#ecf1ec;color:#3b5b50}.tag.orange{background:#ffecdb;color:#a33b19}
+.legend{font-size:13px;color:var(--sub);margin-top:17px;display:flex;align-items:center;gap:6px}.legend .ic{width:16px;height:16px}.empty{color:var(--sub);font-size:13px;text-align:center;padding:28px 2px}
+.try{padding:17px 21px;display:flex;align-items:center;gap:16px;background:#fffefa}.try .stamp{background:#f7e8d7;display:grid;place-items:center;width:47px;height:47px;border-radius:13px;flex-shrink:0;color:var(--red)}.stamp .ic{width:26px;height:26px}.try h3{font-size:16px}.try p{font-size:13px;line-height:1.65;color:var(--sub);margin-top:3px}
+.status{padding:32px 20px 23px;text-align:center}.status strong.num{display:block;font-size:64px;margin:7px 0}.status h3{color:var(--red);font-size:21px}.status .bill{text-align:left;margin:24px 0}.bill .item{border-bottom:1px dotted var(--stroke);padding:12px 0}.item small{display:block}.bill .item:first-child{padding-top:2px}
+footer{display:flex;align-items:center;justify-content:space-between;color:var(--sub);font-size:12px;padding:20px 0 24px;gap:10px;flex-wrap:wrap}footer button{font-size:13px}.source{font-weight:600;color:var(--teal)}
+dialog{width:min(478px,94%);max-height:90dvh;border:none;border-radius:22px;padding:24px;color:var(--ink);box-shadow:0 20px 100px #091f2340}dialog::backdrop{background:#0d24267d;backdrop-filter:blur(4px)}dialog h2{font:900 24px/1.4 var(--serif)}dialog .cap{margin-bottom:20px}dialog p{line-height:1.75}dialog hr{margin:18px 0}.dialogAct{display:flex;gap:10px;margin-top:21px}.dialogAct .btn{flex:1;min-height:46px}.callout{font-size:14px;line-height:1.75;padding:13px 15px;border-radius:12px;background:#f5f3ed;color:#3d5451}.callout.warn{color:#923918;background:var(--peach)}.callout.green{background:var(--mint);color:#1c554d}.close{background:#f5f4ef}
+hr{border:0;border-top:1px solid var(--stroke);margin:21px 0}.stack{display:flex;flex-direction:column;gap:15px}.field{border:1px solid #d9dbd3;border-radius:9px;padding:9px 10px;background:#fff;min-width:0;max-width:100%}input[type=number]{width:81px;font-size:16px}input[type=checkbox]{width:19px;height:19px;accent-color:var(--teal);vertical-align:middle;flex-shrink:0}textarea{width:100%;resize:vertical;min-height:132px;line-height:1.85}.choices{display:flex;gap:10px;flex-wrap:wrap;margin-top:9px}.choices button.sel{background:var(--mint);border-color:var(--teal)}
+.dual{display:grid;grid-template-columns:1fr 1.1fr;gap:22px}.dual .pad{padding:26px}.dual h2{font:900 24px/1.3 var(--serif)}.dual .lead{display:flex;align-items:center;gap:13px;margin-bottom:21px}.lead>.ic{width:26px;height:26px}.boxline{padding:13px 0;border-bottom:1px solid #e5e4dc}.boxline:last-child{border-bottom:0}.bigfigure{font:700 48px/1.15 Georgia;letter-spacing:-1px}.stats{background:var(--teal);color:#fff0cf;padding:23px 24px;display:grid;grid-template-columns:1fr 1fr;gap:14px;border-radius:16px}.stats small{color:#d8e9e4;display:block;margin-bottom:6px}.stats b{font-size:16px}.stats div+div{padding-left:23px;border-left:1px solid #ffffff38}.coupon{padding:18px 20px;border:1px dashed #dcbb91;background:#fff3df;border-radius:12px}.statcard{background:#f0f1eb;padding:16px;border-radius:13px}.statcard p{font-size:13px;margin-top:9px}.toaster{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#132f30;color:#fff;padding:12px 18px;max-width:min(480px,94%);border-radius:13px;z-index:4;box-shadow:0 5px 24px #0002;font-size:14px;pointer-events:none}.toaster:empty{display:none}.review{border:1px solid var(--stroke);text-align:left;padding:17px;border-radius:13px;background:white;font-weight:500}.review.selected{background:#fff1e3;border-color:#d0704d}.review p{margin-top:9px}.ref{border-bottom:1px solid var(--stroke);padding:14px 0}.ref p{font-size:14px;margin-top:5px}.ref a{font-weight:700}.ref:last-child{border:0}
+@media(min-width:1081px) and (max-height:800px){header .shell{min-height:61px}.intro{padding:15px 0}.eyebrow{margin-bottom:4px}.intro p{margin-top:5px}.mast{min-height:113px;padding:12px 18px}.mast .art{top:-10px}.dish{min-height:85px;padding:8px 0}.dish .pic{flex-basis:68px;height:68px}.menu{padding:10px 16px 13px}.checkout{margin-top:9px}.kitchen{min-height:auto;padding:17px}.kitchen .head{margin-bottom:14px}.lane{min-height:291px}.legend{margin-top:12px}.try{padding:13px 17px}footer{padding-top:12px}}
+@media(max-width:1160px){.board{grid-template-columns:353px minmax(0,1fr);gap:16px}.shell{width:95%}.kitchen{padding:15px}.lane{padding:9px 7px}.ticket{padding:11px 9px}.ticket .num{font-size:22px}.kitchen h2{font-size:21px}.ticket .name{font-size:14px}.mast .art{right:-24px}.try{padding:14px}nav{gap:22px}}
+@media(max-width:1020px){.lanes{grid-template-columns:1fr}.lane{min-height:0}.lane .ticket{display:grid;grid-template-columns:1fr 1.2fr 84px;gap:10px;align-items:center;padding:10px}.ticketTop{padding:0;border:0;margin:0}.lane .ticket .btn,.ticket .note{margin:0}.ticket .note{font-size:12px}.empty{padding:5px}.ticketTop>.row,.ticketTop>.between{flex-wrap:wrap;gap:2px}.ticketTop>.row small{display:none}.ticket .btn{padding:6px;font-size:13px}.lane h3{padding-bottom:6px;font-size:14px}.kitchen .head{flex-wrap:wrap;gap:7px}.kitchen h2{font-size:19px}.kitchen .segment button{padding:5px 7px}.try .stamp{display:none}.try{flex-wrap:wrap}.dual .pad{padding:18px}nav button .ic{display:none}nav{gap:14px}.headerActions{gap:4px}}
+@media(max-width:820px){header .shell{flex-wrap:wrap;padding:11px 0 0;gap:5px}.shell{width:93%}nav{order:3;width:100%;justify-content:space-between;padding:0 2px;gap:4px}nav button{padding:11px 0;font-size:14px}.brand b{font-size:21px}.seal{width:35px;height:35px;font-size:25px}.board,.dual{grid-template-columns:1fr}.board,.dual,.intro,footer{max-width:600px;margin:auto}.intro{padding:21px 0 14px;align-items:start}.intro p{font-size:13px}.intro>.btn{white-space:nowrap;font-size:12px;min-height:35px;padding:6px 9px}.intro>.btn svg{display:none}.intro h1{font-size:24px}.intro .eyebrow{margin-bottom:6px}.mast .art{right:0}.pad{padding:18px}dialog{margin:auto auto 0;border-radius:22px 22px 0 0;width:100%;padding:20px}.lane .ticket{grid-template-columns:1fr 1.3fr 76px}.headerActions .btn{padding:6px 10px;min-height:35px}.intro>div{flex:1}.intro .mobiletext{display:none}.boardRight{gap:12px}.dual .lead{flex-wrap:wrap}.stats{padding:20px}.stats div+div{padding-left:16px}.dual h2{font-size:22px}.try .btn{margin-left:auto}footer{padding-bottom:32px}.toaster{width:max-content;max-width:93%;bottom:10px}.stats .bigfigure{font-size:39px}.status .mobileJump{display:flex}}
+@media(min-width:821px){.mobileJump{display:none}}
+@media(max-width:420px){.intro{flex-wrap:wrap;display:block;position:relative}.intro>.btn{position:absolute;right:0;top:14px}.intro h1{font-size:24px;margin-top:14px}.dish{gap:8px}.dish .pic{flex-basis:64px;height:64px}.menu{padding:12px}.mast .art{right:-27px}.mast h2{font-size:25px}.ticket .name{font-size:13px}.kitchen{padding:11px}.kitchen .head .ic{display:none}.kitchen .segment button{font-size:12px;min-width:53px}.ticket .num{font-size:19px}.ticket small{font-size:11px}.lane .ticket{padding:9px 7px;gap:7px}.ticket .btn{font-size:12px}nav button{font-size:13px}.stats .bigfigure{font-size:35px}.big .dish .pic{display:none}.checkout .btn{min-width:85px}.stats{padding:16px}.brand{gap:8px}.headerActions .btn{font-size:13px}}
+
+.aiEntry{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:820px){.intro{display:block}.aiEntry{margin-top:13px}.aiEntry .btn{min-height:39px;padding:8px 12px}.intro h1{margin-top:4px}}
+</style><script src="/ui.js"></script></head><body>
+<header><div class="shell between"><div class="brand row"><div class="seal">陶</div><div><b>陶仙居</b><small>AI 餐饮经营助手</small></div></div>
+<nav aria-label="体验场景" id="nav"></nav><div class="row headerActions"><button id="reset" class="iconbtn" title="重置演示" aria-label="重置演示" onclick="resetAsk()"></button><button class="btn" onclick="refs()">设计参考 ↗</button></div></div></header>
+<main class="shell" id="main"></main>
+<div class="shell"><footer><span>陶仙居 · 模型联调版　/　AI 按需真实调用，交易与回执为模拟，刷新重置。</span><button class="source" onclick="explain()">本单怎么验收？ →</button></footer></div>
+<dialog id="modal"></dialog><div id="toast" role="status" class="toaster"></div>
+<script>
+const $=id=>document.getElementById(id), modal=$('modal');
+const paths={
+bowl:'M2 11h20a10 10 0 0 1-20 0ZM7 21h10M7 8C4 5 9 5 7 2m5 6c-3-3 2-3 0-6m5 6c-3-3 2-3 0-6',
+book:'M3 5a2 2 0 0 1 2-2h15v18H5a2 2 0 0 1-2-2ZM3 18a2 2 0 0 1 2-2h15M7 7h9M7 11h6',
+reply:'M20 15a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3zM7 8h9m-9 5h5',
+member:'M2 6q0-2 2-2h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2zM6 16q2-4 6 0M11 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 0h4m-4 4h3',
+bag:'M4 7h16l1 14H3ZM8 10V6a4 4 0 0 1 8 0v4',
+reset:'M3 10a9 9 0 1 1 1 7M3 4v6h6',spark:'M10 3c0 6-3 9-8 9 6 0 8 3 8 9 0-6 3-9 8-9-5 0-8-3-8-9ZM19 2v6m-3-3h6m-3 12v4m-2-2h4',
+arrow:'m9 5 7 7-7 7',eye:'M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+sliders:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+chef:'M6 17v-4a4.5 4.5 0 0 1 1-9 6 6 0 0 1 10 0 4.5 4.5 0 0 1 1 9v8H6v-4h12M10 13v-3m4 3v-3',
+close:'m6 6 12 12M6 18 18 6',mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-3 0h6',
+clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2'
+};
+const ic=n=>'<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>';
+const hero='<svg class="art" viewBox="0 0 190 146" aria-hidden="true"><circle cx="107" cy="83" r="62" fill="#c74629"/><g fill="none" stroke="#ffe5ad" stroke-width="2" stroke-linecap="round"><path d="M45 72c-14-14 13-11-1-27M57 60c-12-9 7-11 0-19"/><path fill="#fff0ca" d="M26 80q66-28 135 0-11 48-54 52v5H78v-6Q35 126 26 80Z"/><path fill="#163f3b" d="M26 80q63-31 135 0-65 27-135 0Z"/><path stroke="#c74629" stroke-width="3" d="M33 95q60 23 121-1M38 102q56 25 111-1"/><path d="M53 84q17-21 45-3M45 82q24-32 54-6M60 87q25-17 50-3M81 85q19-7 35-1M71 72v-30q0-7 8-4v32m-4 0V42m8 24V40q0-6 5-3v28m4 0V39q0-5 5-5v34"/><path d="M73 44 186 0M75 46 190 15" stroke-width="3.8"/></g><g fill="#f88942" stroke="#ffbf76"><circle cx="106" cy="73" r="4"/><circle cx="113" cy="69" r="3"/><circle cx="117" cy="77" r="4"/><circle cx="125" cy="73" r="3"/><circle cx="128" cy="81" r="3"/></g><path d="M6 121h31m-16 6h32m-21 6h22m92-2h40m-30-6h16" stroke="#b5b393" fill="none"/></svg>';
+
+function dishArt(i){
+ const egg='<ellipse cx="50" cy="50" rx="26" ry="20" fill="#af6534"/><ellipse cx="50" cy="48" rx="25" ry="18" fill="#fff0ca"/><circle cx="52" cy="47" r="12" fill="#ef9624"/><circle cx="56" cy="43" r="4" fill="#ffbf4c"/>';
+ const bowl='<circle cx="51" cy="55" r="41" fill="#bca989" opacity=".4"/><circle cx="50" cy="50" r="42" fill="#fffff6" stroke="#d8c8aa"/><circle cx="50" cy="50" r="38" fill="none" stroke="#2d615d" stroke-width="2"/>';
+ const noodle=Array.from({length:12},(_,j)=>`<path d="M21 49 C28 20 54 83 80 48 C80 64 40 29 27 60" transform="rotate(${j*31} 50 50)" stroke="${j%2?'#ffdd8d':'#ffe9a5'}" stroke-width="2.6" fill="none"/>`).join('');
+ let sauce='<ellipse cx="49" cy="45" rx="22" ry="19" fill="#803f23"/>'+Array.from({length:32},(_,k)=>`<circle cx="${48+Math.sin(k*8)*((k%7)*3+2)}" cy="${45+Math.cos(k*8)*((k%5)*4+3)}" r="${2+k%3}" fill="${(i?['#bc7042','#a95720','#7a381a']:['#e06123','#fc8b30','#af3e12'])[k%3]}"/>`).join('');
+ return `<svg viewBox="0 0 100 100" aria-hidden="true">${bowl}${i===2?'<g transform="rotate(-32 50 50) translate(-5 -11)">'+egg+'</g><g transform="rotate(-32 50 50) translate(7 13)">'+egg+'</g>':'<circle cx="50" cy="50" r="34" fill="#d59448"/>'+noodle+sauce+'<path d="M28 45l3 5m-7 5 4-2m4 5 6-3m-4 9 5-2m5 6 3-5m6 2 4-5m3-5 4 3" stroke="#51803d" stroke-width="5"/><path d="M64 42l27-30M68 46l28-28" stroke="#682f1a" stroke-width="3" stroke-linecap="round"/>'}</svg>`;
+}
+const names=['鱼籽炸酱面','芝麻热干面','五香卤蛋'],sub=['招牌拌面 · 鱼籽鲜香','芝麻酱 · 酸豆角','对半切开 · 单个'],price=[18,12,2],sold=[false,false,false];
+let page=0,cart=[],pack=false,big=false,view=0,seq=27,shown=0;
+const line=(i,opt='',qty=1)=>({i,opt,qty,price:price[i]});
+let orders=[
+ {id:26,where:'05 桌',time:'11:42',state:0,lines:[line(0,'少辣 · 不要葱'),line(2)]},
+ {id:25,where:'打包',time:'11:40',state:1,lines:[line(1,'酱料分装',2)]},
+ {id:24,where:'02 桌',time:'11:38',state:2,lines:[line(0,'不辣')]}
+];
+const phases=['待制作','制作中','待取餐','已取餐'],acts=['开始做','出餐','确认取餐'];
+const scenes=[
+ ['bowl','点餐与后厨','17','80','一碗面，从桌边到后厨','试试加一碗面，核对后下单。后厨点「开始做」，看取餐页同步变化。'],
+ ['book','记账备料','18','60','收摊对账，明早备多少？','试着记一笔全天销量，再切换天气、修改余量，看净采购量怎么变。'],
+ ['reply','评价回复','19','40','先看差评，再决定怎么回','试着改一句草稿，确认前可随时取消。这里演示审核，完整分类在原回评台。'],
+ ['member','老客复购','21','60','入会是自愿的，提醒另选','先体验一次入会，再开关到店提醒。店主只看授权状态和汇总数字。']
+];
+const money=n=>Number(n.toFixed(2)).toString(),amt=a=>a.reduce((t,l)=>t+l.price*l.qty,0),count=a=>a.reduce((t,l)=>t+l.qty,0);
+const idText=n=>'A'+String(n).padStart(3,'0');
+let timer;function say(msg){$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3000)}
+function popup(title,body){modal.innerHTML=`<div class="between cap"><h2>${title}</h2><button class="close iconbtn" onclick="modal.close()" aria-label="关闭">${ic('close')}</button></div>${body}`;if(!modal.open)modal.showModal();modal.scrollTop=0}
+function resetAsk(){popup('重置全部演示？','<p>清空本页的模拟操作，恢复初始菜单、餐票、账本和会员状态。</p><div class="dialogAct"><button class="btn" onclick="modal.close()">保留</button><button class="btn hot" onclick="location.reload()">重置</button></div>')}
+function go(n){page=n;$('toast').textContent='';render();window.scrollTo(0,0)}
+function render(){
+ $('reset').innerHTML=ic('reset');$('nav').innerHTML=scenes.map(([icon,name],i)=>`<button onclick="go(${i})" aria-pressed="${i===page}" class="${i===page?'active':''}">${ic(icon)}${name}</button>`).join('');
+ const [,,no,val,title,desc]=scenes[page];
+ $('main').innerHTML=`<div class="between intro"><div><div class="eyebrow">联调样例　/　#${no} · ${val} 分</div><h1>${title}</h1><p>${desc}</p></div><div class="aiEntry"><button class="btn dark" onclick="aiLaunch()">${ic('spark')}${scenarios[page]}</button>${page===0?'<button onclick="manage()" class="btn">'+ic('sliders')+'店主改菜单</button>':''}</div></div>`+[food,finance,reviews,loyalty][page]();
+ if(page===1){calc();net()}else if(page===2)checkReply();
+}
+function food(){
+ const done=orders.find(o=>o.id===shown);
+ return `<div class="board">
+ <section class="panel" id="guest" aria-label="顾客端">
+ <div class="mast">${hero}<div class="label">顾客手机　/　08 桌</div><h2>鱼籽炸酱面</h2>
+ <div class="row">${done?'<span>本单 · '+done.where+'</span>':`<div class="segment"><button class="${!pack?'sel':''}" onclick="pack=false;render()">堂食</button><button class="${pack?'sel':''}" onclick="pack=true;render()">打包</button></div><button class="link" onclick="big=!big;render()">${big?'标准字':'大字版'}</button>`}</div></div>
+ ${done?`<div class="status" aria-live="polite"><small>取餐号</small><strong class="num">${idText(done.id)}</strong><h3>${['后厨已收到','师傅正在做','面好了，请取餐','已取餐，慢慢吃'][done.state]}</h3><div class="bill">${bill(done.lines)}<div class="between item"><b>合计</b><b>¥${amt(done.lines)}</b></div></div><div class="row wrap"><button class="btn grow" onclick="shown=0;render()">继续点单</button><button class="btn grow dark" onclick="go(3)">${joined?'我的会员卡':'看看会员卡'} →</button></div><button class="btn mobileJump full warm" style="margin-top:10px" onclick="jump('kds')">看后厨餐票 ↓</button></div>`:
+ `<div class="menu ${big?'big':''}"><button class="ask" onclick="aiLaunch()">${ic('spark')}问 AI 店员 · 预算内怎么搭？${ic('arrow')}</button>
+ ${names.map((name,i)=>`<div class="row dish ${sold[i]?'off':''}"><div class="pic">${dishArt(i)}</div><div class="grow"><h3>${name}</h3><small>${sub[i]}</small><div class="row gap6"><b><em>¥</em>${price[i]}</b>${i<2&&!sold[i]?`<button class="edit" onclick="flavor(${i})">选口味</button>`:''}</div></div>
+ ${sold[i]?'<span class="sold">已售罄</span>':`<div class="row gap6">${cart.some(l=>l.i===i)?`<button aria-label="减少${name}" class="circle" onclick="less(${i})">−</button><b>${count(cart.filter(l=>l.i===i))}</b>`:''}<button aria-label="添加${name}" class="circle add" onclick="add(${i})">+</button></div>`}</div>`).join('')}
+ <div class="checkout row">${ic('bag')}<span class="label">${count(cart)} 份</span><strong class="grow">¥${amt(cart)}</strong><button class="btn" ${cart.length?'':'disabled'} onclick="checkout()">核对下单</button></div></div>`}</section>
+ <div class="boardRight">
+ <section id="kds" class="panel kitchen" aria-label="后厨端">
+ <div class="between head"><h2 class="row">${ic('chef')}后厨出餐屏</h2><div class="segment"><button onclick="view=0;render()" class="${!view?'sel':''}">按订单</button><button onclick="view=1;render()" class="${view?'sel':''}">按菜品</button></div></div>
+ <div class="lanes">${[0,1,2].map(s=>{let list=orders.filter(o=>o.state===s).sort((a,b)=>a.id-b.id);return `<div class="lane l${s}"><h3 class="between"><span class="row gap6"><i class="dot"></i>${phases[s]}</span><b>${list.length} 单</b></h3>${!list.length?'<div class="empty">暂无餐票</div>':!view?list.map(ticket).join(''):byFood(list)}</div>`}).join('')}</div>
+ <div class="legend">${ic('clock')}${view?'按菜品合并备餐，切回「按订单」逐单出餐。':'早单在前，红框是你下的单。时间为午市演示时钟。'}</div></section>
+ <section class="try panel"><span class="stamp">${ic('sliders')}</span><div class="grow"><h3>${done?'再试一步：改价会影响旧单吗？':'试个意外：加进购物车后，面卖完了'}</h3><p>${done?'改掉菜单价格，再看取餐页。已下单的金额保持不变。':'先加一份，再从店主端设为售罄。顾客核对时会看到缺货提示。'}</p></div><button class="btn" onclick="manage()">改价 / 售罄</button></section>
+ ${shown?'<button class="btn mobileJump" onclick="jump(\'guest\')">回到顾客取餐页 ↑</button>':''}</div></div>`;
+}
+function jump(id){$(id).scrollIntoView({block:'start'})}
+function ticket(o){
+ return `<article class="ticket ${o.id>=27?'mine':''}"><div class="ticketTop"><div class="between"><span class="num">${idText(o.id)}</span><small>${o.time}</small></div><div class="row gap6" style="margin-top:6px"><span class="tag ${o.where==='打包'?'orange':''}">${o.where}</span><small>${o.id>=27?'你的单':count(o.lines)+' 份'}</small></div></div>
+ <div>${o.lines.map(l=>`<div class="between name"><b>${names[l.i]}</b><b>×${l.qty}</b></div>${l.opt?'<p class="note">'+l.opt+'</p>':''}`).join('')}</div>
+ <button class="btn full" aria-label="${idText(o.id)} ${acts[o.state]}" onclick="move(${o.id},${o.state})">${acts[o.state]}</button></article>`;
+}
+function byFood(list){
+ return names.map((name,i)=>{let all=list.flatMap(o=>o.lines.filter(l=>l.i===i).map(l=>({...l,id:o.id})));return !all.length?'':`<div class="ticket" style="display:block"><div class="between"><b>${name}</b><b>×${count(all)}</b></div>${all.map(l=>`<div class="boxline"><small>${idText(l.id)} ×${l.qty}</small><p class="note">${l.opt||'常规'}</p></div>`).join('')}</div>`}).join('')
+}
+function move(id,s){const o=orders.find(o=>o.id===id);if(o.state!==s)return;o.state++;render();say(idText(id)+' · '+phases[o.state]+(id===shown?'，取餐页已更新':''))}
+function add(i,opt=i===2?'':'常规口味'){
+ if(sold[i])return;let l=cart.find(l=>l.i===i&&l.opt===opt&&l.price===price[i]);if(l)l.qty++;else cart.push(line(i,opt));render()
+}
+function less(i){let subset=cart.filter(l=>l.i===i);if(subset.length>1){checkout();return}cart=cart.filter(l=>l.i!==i||--l.qty>0);render()}
+function flavor(i){
+ popup(names[i],`<div class="stack"><b>辣度</b><div class="choices" id="sp">${['不辣','微辣','正常辣'].map((v,k)=>`<button class="btn ${k===1?'sel':''}" onclick="document.querySelector('#sp .sel').classList.remove('sel');this.classList.add('sel')">${v}</button>`).join('')}</div><label class="row"><input id="onion" type="checkbox">不要葱</label><button class="btn hot" onclick="add(${i},document.querySelector('#sp .sel').textContent+($('onion').checked?' · 不要葱':''));modal.close()">加入购物车 · ¥${price[i]}</button></div>`)
+}
+function suggest(){
+ let i=[0,1].find(i=>!sold[i]&&price[i]<=20),egg=i!==undefined&&!sold[2]&&price[i]+price[2]<=20;
+ popup('20 元内怎么搭？',i===undefined?'<p>目前没有符合预算的在售面食。可以再看看菜单。</p>':`<div class="stack"><div class="callout">本地规则 · 只看在售菜品，优先招牌面，够预算再加卤蛋。</div><h3>${names[i]} ¥${price[i]}${egg?' + 卤蛋 ¥'+price[2]:''}</h3><p>合计 ¥${price[i]+(egg?price[2]:0)}，不含购物车里已有的菜品。</p><button class="btn hot" onclick="add(${i});${egg?'add(2);':''}modal.close()">加入购物车</button></div>`)
+}
+function bill(lines,edit=false){
+ return lines.map((l,k)=>`<div class="item"><div class="between"><div><b>${names[l.i]}</b><small>${l.opt||'单个'} · ¥${l.price} × ${l.qty}</small></div>${edit?`<div class="row"><button class="circle" aria-label="减一份" onclick="change(${k},-1)">−</button>${l.qty}<button class="circle" aria-label="加一份" onclick="change(${k},1)">+</button></div>`:`<b>¥${l.price*l.qty}</b>`}</div>${!edit?'':sold[l.i]?'<small class="red">已售罄，需移除</small>':l.price!==price[l.i]?`<small class="red">单价变化：¥${l.price} → ¥${price[l.i]}</small>`:''}</div>`).join('')
+}
+function change(k,d){cart[k].qty+=d;cart=cart.filter(l=>l.qty>0);render();if(cart.length)checkout();else modal.close()}
+const stale=()=>cart.some(l=>sold[l.i]||l.price!==price[l.i]);
+function checkout(){
+ const after=cart.filter(l=>!sold[l.i]).reduce((t,l)=>t+price[l.i]*l.qty,0);
+ popup('核对订单 · '+(pack?'打包':'08 桌堂食'),`<div class="bill">${bill(cart,true)}</div><div class="between boxline"><b>合计</b><strong>¥${amt(cart)}</strong></div>
+ ${stale()?`<div class="callout warn">菜单有变化。移除售罄项并按新价计算后共 ¥${after}。更新后再确认，本次不下单。</div><div class="dialogAct"><button class="btn" onclick="modal.close()">回菜单</button><button class="btn hot" onclick="refreshCart()">更新购物车</button></div>`:`<div class="dialogAct"><button class="btn" onclick="modal.close()">再看看</button><button class="btn hot" onclick="place()">确认下单 · ¥${amt(cart)}</button></div>`}`)
+}
+function refreshCart(){cart=cart.filter(l=>!sold[l.i]).map(l=>({...l,price:price[l.i]}));render();if(cart.length)checkout();else{modal.close();say('售罄项已移除，请重新选餐')}}
+function place(){if(!cart.length)return;if(stale()){checkout();return}shown=seq++;orders.push({id:shown,where:pack?'打包':'08 桌',time:'11:43',state:0,lines:cart});cart=[];view=0;modal.close();render();say('新单 '+idText(shown)+' 已进入后厨待制作队列');if(innerWidth<=820)jump('guest')}
+function manage(){
+ popup('店主改菜单',`<div class="stack"><p class="callout">示例价按整元填写。售罄和恢复立即生效；改价需点「保存价格」。</p>${names.map((n,i)=>`<div class="between wrap"><b>${n}</b><div class="row"><label>¥ <input aria-label="${n}价格" class="field" id="p${i}" type="number" min="1" max="999" step="1" value="${price[i]}"></label><button class="btn ${sold[i]?'pale':'warm'}" onclick="toggleSale(${i},this)">${sold[i]?'恢复供应':'设为售罄'}</button></div></div>`).join('')}<small id="tip" role="status">已下单的价格不会变。</small><button class="btn dark" onclick="saveMenu()">保存价格</button></div>`);
+}
+function toggleSale(i,b){sold[i]=!sold[i];b.textContent=sold[i]?'恢复供应':'设为售罄';b.className='btn '+(sold[i]?'pale':'warm');$('tip').textContent=names[i]+(sold[i]?'已售罄':'已恢复供应')+'，顾客菜单已更新。';render()}
+function saveMenu(){const next=price.map((_,i)=>+$('p'+i).value);if(!next.every(n=>Number.isInteger(n)&&n>0&&n<=999)){$('tip').textContent='请填写 1 到 999 的整数。';return}price.splice(0,3,...next);modal.close();render();say('菜单已更新，购物车将在下单前核价')}
+
+let ledger=null,rain=true,stock=3.5,draftQty='80',draftCost='46';
+function finance(){
+ return `<div class="dual"><section class="panel pad"><h2 class="lead">${ic('mic')}收摊记一笔<span class="tag">独立样例</span></h2>
+ <div class="stack"><div class="callout">语音转写示例，未启动麦克风<br><b>“今天鱼籽面一共卖了八十碗，进鸡蛋花了四十六块。”</b></div>
+ <div><div class="between boxline"><div><b>全天总销量</b><small style="display:block">已入账 76 碗，每碗 ¥18</small></div><label><input class="field" type="number" id="qty" aria-label="全天总销量" min="0" max="9999" oninput="calc()" value="${ledger?.qty??draftQty}" ${ledger?'disabled':''}> 碗</label></div>
+ <div class="between boxline"><b>采购 · 鸡蛋</b><label><input id="cost" aria-label="鸡蛋采购金额" class="field" type="number" min="0" step="0.01" oninput="calc()" value="${ledger?.cost??draftCost}" ${ledger?'disabled':''}> 元</label></div></div>
+ <div id="calc" class="callout green"></div><button id="book" class="btn dark" onclick="book()" ${ledger?'disabled':''}>${ledger?'已入账 · 本笔不再重复提交':'核对无误，确认入账'}</button>
+ <small>本例只演示一款面的销售与一笔采购。与午市点餐样例分开，采购支出不等于当日销售成本。</small></div></section>
+ <section class="panel pad"><div class="between wrap" style="margin-bottom:20px"><h2>明早备多少面？</h2><div class="segment"><button class="${!rain?'sel':''}" onclick="weather(false)">晴天</button><button class="${rain?'sel':''}" onclick="weather(true)">小雨</button></div></div>
+ <div class="stack"><div class="stats"><div><small>建议备面</small><strong class="bigfigure">${rain?90:100}</strong> <b>碗</b></div><div><small>还需采购</small><strong class="bigfigure" id="net"></strong> <b>kg</b></div></div>
+ <div class="between boxline"><b>现有鲜面</b><label><input aria-label="现有鲜面" type="number" min="0" max="999" step="0.1" id="stock" class="field" value="${stock}" oninput="net()"> kg</label></div>
+ <div><h3>为什么是 ${rain?90:100} 碗？</h3><p style="margin-top:8px">近四个周六卖出 96、105、98、101 碗，平均 100 碗。${rain?'按小雨少备 10%，预计 90 碗。':'晴天不调整，预计 100 碗。'}</p></div>
+ <div class="callout" id="formula"></div><small>天气、克重、库存和销量都是演示参数，可按门店记录调整。</small></div></section></div>`
+}
+function calc(){
+ const q=$('qty'),c=$('cost'),valid=q.value!==''&&q.validity.valid&&c.value!==''&&c.validity.valid&&Number(c.value)<=999999;
+ draftQty=q.value;draftCost=c.value;const diff=+q.value-76; $('book').disabled=!!ledger||!valid||diff<0;
+ $('calc').textContent=!valid?'检查销量和金额：碗数为整数，采购额最多两位小数。':diff<0?'少于已入账的 76 碗，请先核查是否有退款或口径不同。':(ledger?'已':'仅需')+'补记 '+diff+' 碗（¥'+diff*18+'），当日该品销售额 ¥'+(+q.value*18)+'；采购另记 ¥'+(+c.value).toFixed(2)+'。';
+}
+function book(){calc();if($('book').disabled)return;ledger={qty:+$('qty').value,cost:+$('cost').value};render();say('本笔已记入演示账本')}
+function weather(w){rain=w;render()}
+function net(){
+ const inp=$('stock'),base=rain?13.5:15;
+ if(!inp.validity.valid||inp.value===''){$('net').textContent='—';$('formula').textContent='请填 0 至 999 kg，最多一位小数。';return}
+ stock=+inp.value;const need=money(Math.max(0,base-stock));$('net').textContent=need;$('formula').textContent='每碗 150 g × '+(rain?90:100)+' 碗 = '+base+' kg。扣掉库存 '+stock+' kg，'+(+need?'再买 '+need+' kg。':'库存足够，无需采购。');
+}
+const comments=[
+ ['差评','漏装','加了卤蛋，打开袋子没有，面倒是好吃。','对不起，您加的卤蛋没吃到。麻烦您从原订单的售后入口联系我们，我们会核对加料明细和打包记录。'],
+ ['中评','口味','面很筋道，酱要是少一点就更好了。','谢谢您告诉我们。下次想少放点酱，可以在下单时备注，我们会提醒拌面的师傅留意。'],
+ ['好评','打包','热干面和酱分开装的，回去拌刚好。','谢谢您特意说到分装！回去再拌还能吃到合适的口感，我们就放心了。']
+];let cur=0,versions=comments.map(c=>c[3]),sent=[false,false,false];
+const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function reviews(){
+ const c=comments[cur];return `<div class="dual"><section class="panel pad"><div class="between lead"><h2>评价收件箱</h2><span class="tag orange">${sent[0]?'差评已处理':'1 条差评优先'}</span></div><div class="stack">
+ ${comments.map(([type,tag,t],k)=>`<button class="review ${cur===k?'selected':''}" onclick="cur=${k};render()"><div class="between"><span class="tag ${!k?'orange':''}">${type} · ${tag}</span><small>${sent[k]?'已模拟发送':'待回复'}</small></div><p>${t}</p></button>`).join('')}
+ <small>这里用三条预设评价演示审核流程。要录入新评价、查看分类自测，请进入已有回评台。</small><a href="/review" target="_blank" rel="noopener">打开工作区的完整回评台 ↗</a></div></section>
+ <section class="panel pad"><h2 class="lead">${ic('reply')}${sent[cur]?'已模拟发送':'核对原话与草稿'}</h2><div class="stack"><div class="callout">顾客原话　/　${c[2]}</div>
+ <label><b>${sent[cur]?'审核过的回复':'店主可编辑'}</b><textarea class="field" style="margin-top:9px" id="reply" oninput="checkReply()" ${sent[cur]?'disabled':''}>${esc(versions[cur])}</textarea></label>
+ <small id="safe"></small><button class="btn dark" id="confirm" onclick="confirmReply()">${sent[cur]?'本条已处理':'店主审核 →'}</button>
+ <small>无外卖平台连接，仅在本页记录模拟回执。</small></div></section></div>`
+}
+function checkReply(){const t=$('reply').value;versions[cur]=t;const err=!t.trim()?'请先填写回复。':/[0-9０-９]{3}|微信|电话|地址|先生|女士|返现|五星|改好评/.test(t)?'可能包含隐私或诱导信息，请修改后复核。':'';$('confirm').disabled=!!err||sent[cur];$('safe').textContent=err||'请人工检查个人信息、事实及补偿承诺。';$('safe').className=err?'red':''}
+function confirmReply(){checkReply();if($('confirm').disabled)return;popup('回复前再看一眼',`<div class="stack"><small>${comments[cur][2]}</small><div class="callout" style="overflow-wrap:anywhere;white-space:pre-wrap">${esc(versions[cur])}</div><label class="row"><input type="checkbox" onchange="$('send').disabled=!this.checked">我已核对回复，不含顾客隐私及不实承诺</label><div class="dialogAct"><button class="btn" onclick="modal.close()">返回编辑</button><button class="btn hot" id="send" disabled onclick="sent[cur]=true;modal.close();render();say('仅模拟发送，未向外发布')">模拟发送</button></div></div>`)}
+let joined=false,consent=false,used=false;
+function loyalty(){
+ return `<div class="dual"><section class="panel pad"><div class="between lead"><h2>顾客 · 街坊卡</h2><span class="tag">${joined?'会员 021':'游客'}</span></div>
+ <div class="stack"><div class="mast" style="border-radius:16px;padding:22px">${hero}<div class="label">陶仙居　/　街坊会员</div><h2>${joined?'0 积分':'常来吃碗面'}</h2><span style="font-size:13px">${joined?'消费后可累积积分':'不入会也能正常点单'}</span></div>
+ ${!joined?`<p>自愿加入，查看积分和生日券。入会不等于同意接收提醒。</p><button class="btn hot" onclick="joined=true;render();say('已加入，提醒仍为关闭状态')">一键入会</button>`:`<div class="coupon between"><div><h3>生日券　¥3</h3><small>模拟会员生日月 · 满 ¥15 可用一次</small></div><b class="red">${used?'已核销':'待使用'}</b></div>
+ <div class="between wrap"><div><b>站内到店提醒</b><small style="display:block">${consent?'已同意 · 随时可退订':'未订阅 · 不接收消息'}</small></div><button class="btn" onclick="consent=!consent;render();say(consent?'已同意站内提醒':'已退订，不再发送提醒')">${consent?'一键退订':'同意订阅'}</button></div>`}<small>本页只模拟会员与订阅状态，不收集手机号，不发送消息。</small></div></section>
+ <section class="panel pad"><h2 class="lead">${ic('member')}店主 · 复购与核销</h2><div class="stack"><div class="statcard"><div class="between"><b>近 30 天会员复购率</b><small>独立历史样例</small></div><div class="bigfigure" style="margin-top:14px">35%</div><p>消费会员 20 人，其中 7 人有至少两笔有效订单。</p><button class="source" onclick="repurchase()" style="margin-top:14px">展开计算依据 →</button></div>
+ <div class="between boxline"><b>当前顾客 · 到店提醒</b><span class="tag">${consent?'已同意站内提醒':'未授权 · 跳过'}</span></div>
+ <div class="callout">${!joined?'等待顾客自愿入会后，可以查看生日券核销示例。':used?'生日券已核销 · 本次演示应付 ¥15。同一张券不能再次抵扣。':'核销示例：会员出示生日券，新订单 ¥18，满 ¥15 可减 ¥3。'}</div>
+ <button class="btn dark" ${!joined||used?'disabled':''} onclick="redeem()">${used?'本券已使用':'查看并核销生日券'}</button></div></section></div>`
+}
+function redeem(){if(!joined||used)return;popup('核销前确认',`<p>生日券 · 满 ¥15 减 ¥3</p><div class="bill"><div class="between item">演示订单 <b>¥18</b></div><div class="between item">抵扣后应付 <b>¥15</b></div></div><div class="dialogAct"><button class="btn" onclick="modal.close()">取消</button><button class="btn hot" onclick="used=true;modal.close();render();say('本券已模拟核销')">确认核销</button></div>`)}
+function repurchase(){popup('复购率怎么算？','<div class="stack"><div class="callout">同一窗口内，消费至少两次的会员人数 ÷ 消费至少一次的会员人数。</div><p>示例：会员 001–007 各 2 单；008–020 各 1 单。共 27 单、20 人，复购 7 人。</p><h3>7 ÷ 20 = 35%</h3><small>按人去重，排除取消和全退。当前新会员演示不改变这份历史样例。</small></div>')}
+const refsList=[
+ [['lorenzoyang/TavoloFlow/blob/main/docs/images/guest-zh.webp','TavoloFlow · 中文顾客端','菜单、辣度和配料、购物车。改成常规碗直接加，定制再展开。'],['Xie-Fantasy/mixue-campus-uniapp/blob/main/docs/screenshots/product.png','Mixue Campus · 规格页','一组只问一件事，选项用短标签；不照搬选店、注册流程。'],['FreeOpenSourcePOS/FloCafe/blob/main/docs/assets/showcase/kds-kanban.poster.jpg','FloCafe · 厨房看板','借用状态分栏，已取餐收起。堂食桌号和打包标签直接写在餐票上。'],['initysl/biteflow/blob/main/e2e/service.spec.ts','BiteFlow · 双端测试','正式版用两个独立浏览器测订单同步，不拿同屏模拟代替。']],
+ [['glink25/Cent/blob/main/apps/cent/src/components/add-button/voice-form.tsx','Cent · 语音状态','录音、识别中、文字回显；面馆还要先对账再写入。'],['ArdaVAROL/restaurant-waste-forecast/blob/main/docs/screenshots/dashboard-mobile.png','WasteLess · 备料页','先看计划再看原因，改成只说备几碗、补几斤。'],['rohitguta2432/ladle/blob/main/web/src/components/OrderTable.tsx','Ladle · 补货表','建议备量和实际采购量分开，先扣除可用库存。']],
+ [['Phoenix-Victra/jolly-roger-review-bot#readme','Jolly Roger · 评价审核','先提醒需要人工判断的评价，店主确认后才进入发送环节。国内外卖平台需另外对接。']],
+ [['jiangshang-dev/dinenova-uniapp/blob/main/pages/my-coupon/index.vue','DineNova · 顾客券包','可用、已用、过期分组。会员身份与订阅授权分开。'],['jiangshang-dev/dinenova-admin-uniapp/blob/main/pages/coupon/confirm.vue','DineNova · 商家核销','先看券状态与金额，再确认扣券。']]
+];
+function refs(){popup('设计参考 · '+scenes[page][1],'<small>以下是当前场景的 GitHub 参考，联网打开。原型为独立设计。</small>'+refsList[page].map(([url,title,desc])=>`<div class="ref"><a href="https://github.com/${url}" target="_blank" rel="noopener">${title} ↗</a><p>${desc}</p></div>`).join(''))}
+function explain(){
+ const tests=[
+ ['扫码到后厨收单 ≤ 1 分钟；金额与菜单完全一致；改价、售罄即时生效；老人也会用。','这里是一个页面里的联动。真机扫码、服务端重算、独立厨房屏收单计时和老人试用留到开发版验证。'],
+ ['10 句真实语音至少 9 句正确；日报、周报可核算；备料有理由。','这里用一条预设转写演示补差和库存计算。未接语音、天气接口或 30 天账本。'],
+ ['50 条模拟评价至少分对 45 条；回复具体得体；店主确认前零发送。','此页仅有三条审核示例。完整规则分类、提醒与模拟回执请看原回评台。'],
+ ['入会、退订各一步；积分和券核销正确；复购率可复算。','这里演示授权、一次核销和历史样例。正式版还要测积分流水、退订拦截和重复请求。']
+ ];popup('验收目标 · #'+scenes[page][2],`<div class="stack"><p>${tests[page][0]}</p><div class="callout">${tests[page][1]}</div><small>每单分别提交运行入口、一页说明和五张关键截图。详细方案见同目录《四单满分验收方案》。</small></div>`)
+}
+if(location.protocol==='file:'||typeof scenarios==='undefined'){
+ $('main').innerHTML='<section class="panel pad"><h2>真实模型需要本机后端</h2><p>请双击同目录的「启动联调.cmd」，待服务启动后 <a href="http://127.0.0.1:8717/">打开模型联调版</a>。也可直接查看 <a href="./交互提案.html">离线原版</a>。</p></section>';
+}else render();
+</script></body></html>
+

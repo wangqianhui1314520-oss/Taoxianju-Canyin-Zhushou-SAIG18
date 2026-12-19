@@ -1,0 +1,117 @@
+{
+  "time": "2026-12-18T03:38:30.625Z",
+  "fixtureOnly": true,
+  "out": [
+    {
+      "body": {
+        "scene": "menu",
+        "budget": 20,
+        "preference": 0,
+        "prices": [
+          18,
+          12,
+          2
+        ],
+        "sold": [
+          false,
+          false,
+          false
+        ]
+      },
+      "status": 200,
+      "pass": true,
+      "result": {
+        "meta": {
+          "model": "kimi-k3.1-pro",
+          "ms": 9409,
+          "tokens": 663
+        },
+        "ids": [
+          0,
+          2
+        ],
+        "why": "招牌优先且预算足够，搭配卤蛋更合适。",
+        "totalCents": 2000
+      }
+    },
+    {
+      "body": {
+        "scene": "ledger",
+        "sample": 0
+      },
+      "status": 200,
+      "pass": true,
+      "result": {
+        "meta": {
+          "model": "kimi-k3.1-pro",
+          "ms": 7198,
+          "tokens": 772
+        },
+        "text": "今天鱼籽面一共卖了八十碗，进鸡蛋花了四十六块。",
+        "rows": [
+          {
+            "day": 0,
+            "kind": "sale",
+            "name": "鱼籽炸酱面",
+            "mode": "total",
+            "qty": 80,
+            "unit": "碗",
+            "cents": null,
+            "unitCents": 1800,
+            "orig": 76,
+            "delta": 4,
+            "state": "待确认",
+            "amount": 7200
+          },
+          {
+            "day": 0,
+            "kind": "buy",
+            "name": "鸡蛋",
+            "mode": "sum",
+            "qty": null,
+            "unit": null,
+            "cents": 4600,
+            "unitCents": null,
+            "orig": null,
+            "delta": null,
+            "state": "待确认",
+            "amount": 4600
+          }
+        ]
+      }
+    },
+    {
+      "body": {
+        "scene": "review",
+        "sample": 0
+      },
+      "status": 200,
+      "pass": true,
+      "result": {
+        "meta": {
+          "model": "kimi-k3.1-pro",
+          "ms": 8706,
+          "tokens": 656
+        },
+        "label": "差评",
+        "draft": "很抱歉，加购的卤蛋漏装了，是我们出餐核对不仔细；也谢谢您认可面条的味道。麻烦通过原订单售后反馈漏装情况，我们会按订单记录认真核对。"
+      }
+    },
+    {
+      "body": {
+        "scene": "reminder",
+        "theme": 0
+      },
+      "status": 200,
+      "pass": true,
+      "result": {
+        "meta": {
+          "model": "kimi-k3.1-pro",
+          "ms": 5780,
+          "tokens": 464
+        },
+        "draft": "午餐到店，记得来碗鱼籽炸酱面，拌匀后趁热享用。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+陶仙居 / 本机模型联调版 / 2026-12-18
+工作目录：D:\Vibe coding\SAIG\AI 餐饮经营助手
+变更：新增 AI 动作分支 POST /api/ai；scene=menu/ledger/review/reminder。修正销售和采购的单价字段 unitCents；旧交互提案不变。
+MODIFIED_FILE = D:\Vibe coding\SAIG\AI 餐饮经营助手\模型联调版.html
+DIFF_FILE = D:\Vibe coding\SAIG\AI 餐饮经营助手\evidence\model.patch
+VERIFICATION = D:\Vibe coding\SAIG\AI 餐饮经营助手\VERIFICATION.txt
+ROLLBACK = D:\Vibe coding\SAIG\AI 餐饮经营助手\ROLLBACK.sh
+
+Git Bash / Node.js v26.7.0
+BASELINE
+command: node backend/verify.mjs 交互提案.html
+input: 交互提案.html
+stdout: PASS original offline demo; no model client
+exit: 0
+sha256: 5254AF5280FA2445F19221DC43166FF28F9D63974B3FEDAF986307804A8507F1
+
+MODIFIED
+command: node backend/verify.mjs 模型联调版.html
+input: 模型联调版.html + backend/ui.js
+stdout: PASS model-client /api/ai; explicit draft approval
+exit: 0
+sha256: A53A6D0D338CF7954245E37CA489E1754CA539D9BA6447F40859C0C105A2C224
+
+ROLLBACK
+command: ./ROLLBACK.sh --test
+input: 模型联调版.html -> evidence/rollback-copy.html
+stdout: PASS original offline demo; no model client
+exit: 0
+restored sha256: 5254AF5280FA2445F19221DC43166FF28F9D63974B3FEDAF986307804A8507F1
+cmp: 0; 副本恢复到不含模型客户端的离线原版，联调页面本身仍保留修改。--restore 仅恢复网页，停止服务或清除本机密钥需分别执行，见模型接入与实测.md。
+
+附加验证
+node --test --test-reporter=spec backend/tests.mjs -> 7/7 PASS, exit 0
+python -X utf8 .\验收素材\复算.py -> 30 天账本、10 句参考答案、21 步会员边界按预期复算；exit 0
+node backend/live.mjs --live-demo > evidence/live.json -> 4/4 HTTP 200 + 业务断言通过，exit 0
+node backend/text-benchmark.mjs --live-demo > evidence/text-first.json -> 首测 2/10，exit 1；发现单价列映射错误。
+node backend/text-benchmark.mjs --live-demo > evidence/text-retest.json -> 修正后重测相同题集 10/10，exit 0；不是语音识别结果。
+浏览器：预算 14、希望加卤蛋，真实响应热干面 + 卤蛋 14 元，采纳后只加购；独立回评台规则自测 50/50（开发集）。
+未实测：微信实扫与跨端、长者试用、真机语音、正式账户账本、实际投递、积分数据库并发与赛场打分。

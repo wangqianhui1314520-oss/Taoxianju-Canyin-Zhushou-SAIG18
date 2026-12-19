@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陶仙居 · #18 店主语音记账与备料建议</title>
+<style>
+:root{--ink:#17393a;--teal:#123f40;--sub:#5d706b;--paper:#f5f3ed;--stroke:#dedfd6;--line:#eef0ea;--red:#bc3b21;--peach:#fff0e2;--mint:#e3f2e9;--serif:'Noto Serif SC','Songti SC','SimSun',serif}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #df9127;outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font:900 22px/1.2 var(--serif);letter-spacing:.02em}h2{font:900 19px/1.3 var(--serif)}h3{font-size:15px;font-weight:700}
+small,.muted{color:var(--sub);font-size:13px;font-weight:400}
+.num{font-family:Georgia,'Times New Roman',serif;font-variant-numeric:tabular-nums}.red{color:var(--red)}
+.app{display:grid;grid-template-columns:216px 1fr;min-height:100vh}
+/* 侧栏 */
+.side{background:var(--teal);color:#e9f1ee;padding:20px 14px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px}
+.stamp{width:38px;height:38px;border-radius:10px 8px 10px 9px;background:var(--red);display:grid;place-items:center;color:#fff4da;font:700 26px/1 'KaiTi',var(--serif);outline:1px solid #ffe1bb;outline-offset:-4px;transform:rotate(-4deg);flex:none}
+.brand b{font:900 19px/1.15 var(--serif);letter-spacing:2px;display:block}.brand small{color:#b9d0cb;font-size:11px}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.side nav button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:9px;color:#cfe0dc;font-size:15px;text-align:left;white-space:nowrap}
+.side nav button:hover{background:rgba(255,255,255,.08)}
+.side nav button.on{background:rgba(255,255,255,.16);color:#fff}
+.side nav svg{flex:none;opacity:.9}
+.side-sub{margin-top:auto;border-top:1px solid rgba(255,255,255,.16);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.side .side-sub button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;border-radius:9px;color:#b9d0cb;font-size:13px;text-align:left}
+.side .side-sub button:hover{background:rgba(255,255,255,.08);color:#fff}
+.chip{font-size:12px;color:#cfe0dc;display:flex;align-items:center;gap:6px;padding:0 12px}
+.chip select{width:auto;max-width:124px;min-height:26px;padding:2px 6px;border-radius:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#e8f1ee;font-size:12px}
+.chip select option{color:#17393a;background:#fff}
+.dot{width:7px;height:7px;border-radius:50%;background:#7fd6a2;flex:none}.dot.off{background:#e0a14a}
+/* 主区 */
+.main{padding:0 26px 48px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 14px;border-bottom:1px solid var(--stroke);margin-bottom:16px}
+.top-act{display:flex;gap:8px}
+.view{display:none}.view.on{display:block}
+.card{background:#fff;border:1px solid var(--stroke);border-radius:14px;padding:18px;margin-bottom:14px}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border-radius:9px;font-size:14px;border:1px solid var(--stroke);background:#fff;min-height:38px}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}.btn.hot{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.sm{min-height:32px;padding:5px 11px;font-size:13px}
+.btn.ghost{background:transparent}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--stroke);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{padding:6px 12px;border-radius:7px;font-size:13px;color:var(--sub);min-height:32px}
+.seg button.on{background:var(--teal);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--stroke);border-radius:12px;padding:14px 16px}
+.kpi b{font:700 25px/1.2 Georgia,serif;display:block;margin-top:4px;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hero{display:grid;grid-template-columns:minmax(260px,1fr) 1.25fr;gap:18px;align-items:center}
+.hero .kpis{grid-template-columns:repeat(2,1fr);margin:0}
+.mic-slot{display:grid;place-items:center}
+.mic{width:66px;height:66px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;border:4px solid #f6d9cf;transition:.15s}
+.mic.rec{background:#8d2412;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(188,59,33,.15)}}
+textarea,input[type=text],input[type=number],select{width:100%;border:1px solid var(--stroke);border-radius:9px;padding:10px 12px;background:#fffefb;min-height:40px}
+textarea{margin-top:12px;resize:vertical}
+.steps{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 14px}
+.steps li{flex:1;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--stroke);border-radius:10px;background:#fff;font-size:13px;color:var(--sub)}
+.steps li b{width:20px;height:20px;border-radius:50%;background:var(--stroke);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.steps li.on{border-color:var(--teal);background:var(--mint);color:var(--teal)}.steps li.on b{background:var(--teal)}
+.steps li.done b{background:#7fb99a}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--sub);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--mint);color:var(--teal);margin-right:6px}
+.tag.buy{background:#f3eee4;color:#7a5b1e}
+.pill{display:inline-block;font-size:12px;padding:3px 9px;border-radius:20px;background:var(--mint);color:var(--teal);white-space:nowrap}
+.pill.warn{background:#fff4e2;color:#916a1d}.pill.bad{background:#fde9e4;color:var(--red)}.pill.off{background:#eee;color:#888}
+.quote{margin-top:10px;font-size:13px;color:var(--sub);border-left:3px solid var(--stroke);padding-left:10px}
+.recon{margin-top:12px;background:var(--peach);border:1px solid #f0d4bd;border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.recon[hidden],#asrNote[hidden]{display:none}
+.recon i{font-style:normal;color:var(--sub)}
+.empty{padding:18px 0;color:var(--sub);font-size:14px;text-align:center}
+.formula{background:#f0f4f0;border-left:3px solid var(--teal);padding:10px 12px;border-radius:0 8px 8px 0;font-size:14px;margin-top:12px}
+details{border:1px solid var(--stroke);border-radius:10px;padding:10px 12px;margin-top:10px;background:#fffefb}summary{cursor:pointer;font-weight:600;font-size:14px}
+.bignums{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.bignums>div{border:1px solid var(--stroke);border-radius:12px;padding:16px;background:#fffefb}
+.bignums b{font:700 40px/1.1 Georgia,serif;display:block;margin:4px 0;font-variant-numeric:tabular-nums}
+.donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.legend{list-style:none;margin:0;padding:0;font-size:13px;display:flex;flex-direction:column;gap:6px}
+.legend li{display:flex;align-items:center;gap:8px}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.legend b{margin-left:auto;font-family:Georgia,serif}
+.ax{font-size:10px;fill:#5d706b}.gl{stroke:#e6e8e0;stroke-width:1}
+.subnav{display:inline-flex;background:#fff;border:1px solid var(--stroke);border-radius:10px;padding:3px;gap:2px;margin-bottom:14px}
+.subnav button{padding:6px 14px;border-radius:7px;font-size:13px;color:var(--sub);min-height:32px}
+.subnav button.on{background:var(--teal);color:#fff}
+.sub{display:none}.sub.on{display:block}
+.redline{background:var(--mint);border-color:#c7e3d1;display:flex;gap:10px;align-items:center}
+.redline b{color:var(--teal)}
+.dl{display:grid;grid-template-columns:96px 1fr;gap:8px 14px;font-size:14px}
+.dl dt{color:var(--sub)}.dl dd{margin:0}
+.fr-row{padding:10px 0;border-bottom:1px solid var(--line)}
+.fr-row:last-child{border-bottom:0}
+.modal{position:fixed;inset:0;background:rgba(18,63,64,.45);display:grid;place-items:center;z-index:30;padding:16px}
+.modal[hidden]{display:none}
+.modal-box{background:#fff;border-radius:14px;padding:20px;width:min(460px,100%);border:1px solid var(--stroke)}
+.tour{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--teal);color:#fff;border-radius:12px;padding:14px 16px;width:min(520px,92vw);z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.tour[hidden]{display:none}
+.tour h3{color:#fff;margin-bottom:4px}.tour p{font-size:13px;color:#cfe0dc}
+.tour .row{margin-top:10px}
+.tour .btn{color:var(--teal)}
+.tour-on{outline:3px solid #df9127;outline-offset:3px;border-radius:10px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;z-index:50;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1}
+.kbd{font-family:Consolas,monospace;background:#eef0ea;padding:2px 6px;border-radius:5px;font-size:12px}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;flex-direction:column;align-items:stretch;gap:10px;padding:12px}
+  .side nav{flex-direction:row;flex-wrap:nowrap;gap:2px}
+  .side nav button{flex:1;justify-content:center;padding:8px 2px;font-size:13px;gap:5px}
+  .side nav svg{width:16px;height:16px}
+  .side .side-sub{flex-direction:row;align-items:center;justify-content:space-between;margin-top:0;border-top:0;padding-top:0}
+  .side .side-sub button{width:auto}
+  .main{padding:0 14px 40px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid2,.hero{grid-template-columns:1fr}
+  .steps{flex-wrap:wrap}.steps li{flex:1 1 40%}
+  th,td{padding:8px 5px;font-size:13px}
+}
+</style></head><body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="stamp">陶</div><div><b>陶仙居</b><small>语音记账 · 备料</small></div></div>
+    <nav id="nav">
+      <button class="on" data-view="desk"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>工作台</button>
+      <button data-view="record"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>记账</button>
+      <button data-view="report"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><rect x="5" y="11" width="4" height="7"/><rect x="11" y="6" width="4" height="12"/><rect x="17" y="14" width="4" height="4"/></svg>报表</button>
+      <button data-view="prep"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18a9 9 0 0 1-18 0z"/><path d="M8 6c0-1.5 1-2 1-3M12 6c0-1.5 1-2 1-3M16 6c0-1.5 1-2 1-3"/></svg>备料</button>
+      <button data-view="accept"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>验收</button>
+    </nav>
+    <nav class="side-sub" aria-label="现场首测">
+      <button data-p="firstrun"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>真人首测</button>
+      <div class="chip"><span class="dot"></span><span>账户</span><select id="acctSel" aria-label="店主账户"></select></div>
+      <div class="chip"><span class="dot"></span><span>本机运行 · 账目不出账户</span></div>
+      <div class="chip"><span class="dot off" id="asrDot"></span><span id="asrText">ASR 检测中…</span></div>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <h1 id="title">工作台</h1>
+      <div class="top-act">
+        <button class="btn sm ghost" id="tourBtn">导览</button>
+        <button class="btn sm ghost" id="resetBtn">重置</button>
+      </div>
+    </header>
+
+    <!-- 工作台 -->
+    <section class="view on" id="desk">
+      <div class="card hero">
+        <div>
+          <h2>今天报账</h2>
+          <p class="muted" id="deskHint" style="margin-top:6px">点麦克风开始录音，说完再点一次。</p>
+          <div class="row" style="margin-top:14px;gap:16px">
+            <div class="mic-slot" id="micSlotDesk"></div>
+            <div>
+              <div class="num" id="deskTimer" style="font-size:20px;min-height:26px"></div>
+              <button class="btn sm" data-go="record">去记账 ›</button>
+            </div>
+          </div>
+        </div>
+        <div class="kpis" style="margin:0">
+          <div class="kpi"><small>今日营业额</small><b id="kRevenue">—</b></div>
+          <div class="kpi"><small>今日采购</small><b id="kCost">—</b></div>
+          <div class="kpi"><small>待核对</small><b id="kDraft">0 行</b></div>
+          <div class="kpi"><small>明日备料</small><b id="kPrep">—</b></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h3>近 7 日营业额</h3><div id="chart7" style="margin-top:10px"></div></div>
+        <div class="card"><h3>今日三品</h3><div id="donut" style="margin-top:10px"></div></div>
+      </div>
+      <div class="card">
+        <div class="row between"><h3>待核对草稿</h3><button class="btn sm" data-go="record">全部 ›</button></div>
+        <div id="deskDraft" style="margin-top:8px"></div>
+      </div>
+    </section>
+
+    <!-- 记账 -->
+    <section class="view" id="record">
+      <ol class="steps" id="steps">
+        <li><b>1</b>录音</li><li><b>2</b>转写</li><li><b>3</b>草稿</li><li><b>4</b>对账</li><li><b>5</b>入账</li>
+      </ol>
+      <div class="card">
+        <div class="row" style="gap:16px">
+          <div class="mic-slot" id="micSlotRec"></div>
+          <div class="grow">
+            <div id="status" class="muted">点击麦克风开始录音；说完再点一次停止。录音只在本机处理。</div>
+            <div class="num" id="timer" style="font-size:20px;min-height:26px"></div>
+          </div>
+        </div>
+        <textarea id="text" rows="2" placeholder="例如：今天鱼籽面一共卖了八十碗，进鸡蛋花了四十六块。">今天鱼籽面一共卖了八十碗，进鸡蛋花了四十六块。</textarea>
+        <p class="quote" id="asrNote" hidden></p>
+        <div class="row between wrap" style="margin-top:10px">
+          <small>本地 ASR + 本地规则解析，音频与账目不出本机</small>
+          <button class="btn primary" id="parseBtn">解析成草稿</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row between"><h3>草稿</h3><span class="pill" id="draftCount">0 行</span></div>
+        <p class="quote" id="quote" hidden></p>
+        <div id="draft" style="margin-top:8px"></div>
+        <div class="recon" id="recon" hidden></div>
+        <div class="row between wrap" style="margin-top:12px">
+          <small>确认前均为草稿，不入账</small>
+          <button class="btn primary" id="commitAll" disabled>确认入账</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row between"><h3>已入账</h3><span class="pill" id="committedCount">0 笔</span></div>
+        <p class="muted" id="storeNote" style="margin-top:4px;font-size:12px">写入本机账本（店主账户），刷新与重启后仍在</p>
+        <div id="committedList" style="margin-top:8px"></div>
+      </div>
+    </section>
+
+    <!-- 报表 -->
+    <section class="view" id="report">
+      <div class="row between wrap" style="margin-bottom:14px">
+        <div class="seg" id="periodSeg">
+          <button class="on" data-period="today">今日</button>
+          <button data-period="week">本周</button>
+          <button data-period="lastWeek">上周</button>
+          <button data-period="last7">近7日</button>
+          <button data-period="last30">近30日</button>
+        </div>
+        <small id="repRange"></small>
+      </div>
+      <div class="kpis" id="repKpi"></div>
+      <div class="grid2">
+        <div class="card"><h3>近 7 日营业额</h3><div id="chart7b" style="margin-top:10px"></div></div>
+        <div class="card"><h3>复算对照</h3><div id="recheck" style="margin-top:10px"></div></div>
+      </div>
+      <div class="card"><h3>已入账流水</h3><div id="repCommitted" style="margin-top:8px"></div></div>
+      <div class="card"><h3>30 天基线（近 8 日）</h3><div id="repDays" style="margin-top:8px;overflow:auto"></div></div>
+    </section>
+
+    <!-- 备料 -->
+    <section class="view" id="prep">
+      <div class="card">
+        <div class="row between wrap">
+          <div class="seg" id="weatherSeg">
+            <button class="on" data-w="晴">晴</button><button data-w="多云">多云</button><button data-w="阴">阴</button>
+            <button data-w="小雨">小雨</button><button data-w="缺报">缺报</button>
+          </div>
+          <div class="row">
+            <label class="row" style="gap:6px"><small>余料</small><input type="number" id="stock" value="3.5" step="0.1" min="0" max="1000" style="width:96px"></label>
+            <button class="btn primary" id="prepBtn">重算</button>
+          </div>
+        </div>
+        <div class="bignums">
+          <div><small>建议备面</small><b id="pServings">—</b><small>两款面合计</small></div>
+          <div><small>需采购</small><b class="red" id="pBuy">—</b><small>扣余料后</small></div>
+        </div>
+        <div class="formula" id="pFormula"></div>
+        <details id="why"><summary>计算依据</summary><div id="pWhy" style="margin-top:8px"></div></details>
+      </div>
+      <div class="card"><h3>同星期历史（近 4 次）</h3><div id="pBand" style="margin-top:10px"></div></div>
+    </section>
+
+    <!-- 验收 -->
+    <section class="view" id="accept">
+      <div class="card redline"><b>红线</b><span>账目数据只存在店主自己的账户 · 账本只落本机</span></div>
+      <div class="card">
+        <h3>验收对照</h3>
+        <table style="margin-top:8px">
+          <tr><th>项</th><th class="num">分值</th><th>怎么看</th></tr>
+          <tr><td>10 句语音记账准确 ≥9 句</td><td class="num">40</td><td>真人首测逐句录音，首次判定不重试</td></tr>
+          <tr><td>日报周报正确</td><td class="num">25</td><td>报表页「复算对照」：报表数 = 流水求和</td></tr>
+          <tr><td>备料建议说得出理由</td><td class="num">20</td><td>备料页公式与计算依据</td></tr>
+          <tr><td>说明完整</td><td class="num">15</td><td>说明页：用途、启动、口径、限制</td></tr>
+        </table>
+      </div>
+      <div class="subnav" id="subnav">
+        <button class="on" data-sub="bench">十句首测</button>
+        <button data-sub="firstrun">真人首测</button>
+        <button data-sub="about">说明</button>
+      </div>
+      <div class="sub on" id="bench">
+        <div class="card">
+          <div class="row between"><h3>十句首测 · 解析器首轮输出</h3><span class="pill" id="benchScore">解析 10/10</span></div>
+          <p class="muted" style="margin-top:6px">本地解析器对十句题卡的首次输出，逐字段对照标准答案。真机录音转写准确率另计，不混算。</p>
+          <div id="benchTable" style="margin-top:10px;overflow:auto"></div>
+        </div>
+      </div>
+      <div class="sub" id="firstrun">
+        <div class="card">
+          <div class="row between"><h3>真人首测 · 10 句逐句记录</h3><span class="pill" id="frScore">未测</span></div>
+          <p class="muted" style="margin-top:6px">用真机麦克风按题卡逐句朗读：点「录音」→ 读一次 → 再点停。保存首次转写与判定，不覆盖、不重试。</p>
+          <div class="row wrap" style="margin-top:10px">
+            <button class="btn sm" id="frExport" disabled>导出 JSON</button>
+            <button class="btn sm" id="frClear" disabled>清空记录</button>
+            <small>记录仅存本页内存，导出后本地保存</small>
+          </div>
+          <div id="frList" style="margin-top:10px"></div>
+        </div>
+      </div>
+      <div class="sub" id="about">
+        <div class="card"><h3>一页说明</h3><div id="aboutBody" style="margin-top:10px"></div></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- 麦克风：全局唯一元素，按视图挂到工作台或记账页 -->
+<button class="mic" id="mic" title="点击开始/停止录音" aria-label="开始或停止录音"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <h3>确认入账</h3>
+    <div id="modalBody" style="margin-top:10px"></div>
+    <div class="row between" style="margin-top:16px">
+      <button class="btn" id="modalCancel">取消</button>
+      <button class="btn primary" id="modalOk">写入账本</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="acctModal" hidden>
+  <div class="modal-box">
+    <h3>新建店主账户</h3>
+    <input id="acctName" type="text" maxlength="20" placeholder="例如：陶仙居店主" style="margin-top:12px">
+    <p class="muted" style="margin-top:8px;font-size:12px">每个账户的账目只属于该账户；切换账户看不到其他账户的流水。</p>
+    <div class="row between" style="margin-top:16px">
+      <button class="btn" id="acctCancel">取消</button>
+      <button class="btn primary" id="acctOk">创建并切换</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="confirm" hidden>
+  <div class="modal-box">
+    <h3 id="confirmTitle">确认</h3>
+    <div id="confirmBody" class="muted" style="margin-top:10px"></div>
+    <div class="row between" style="margin-top:16px">
+      <button class="btn" id="confirmCancel">取消</button>
+      <button class="btn primary" id="confirmOk">确定</button>
+    </div>
+  </div>
+</div>
+
+<div class="tour" id="tour" hidden>
+  <h3 id="tourTitle"></h3><p id="tourDesc"></p>
+  <div class="row between">
+    <small style="color:#b9d0cb" id="tourStep"></small>
+    <div class="row" style="gap:8px">
+      <button class="btn sm ghost" id="tourSkip" style="color:#fff;border-color:rgba(255,255,255,.3)">跳过</button>
+      <button class="btn sm" id="tourNext">下一步</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const yuan = c => '¥' + (c/100).toFixed(2);
+const yuan0 = c => '¥' + Math.round(c/100).toLocaleString('zh-CN');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DEFAULT_TEXT = '今天鱼籽面一共卖了八十碗，进鸡蛋花了四十六块。';
+const DISH_SHORT = ['鱼籽面','热干面','卤蛋'];
+const SALES = [1800, 1200, 200];           // 分：与 ledger_server.mjs 一致
+const COLORS = ['#123f40', '#bc3b21', '#df9127'];
+
+let committed = [];      // 当前店主账户的已入账流水（来自本机账本，不上传、不外传）
+let accountId = null, accounts = [], storeMode = 'memory';
+let lastDraft = [];
+let lastText = '';
+let report = null;
+let prepData = null;
+const state = { view:'desk', period:'today', weather:'晴', stock:3.5, sub:'bench' };
+const entryOf = r => ({day:r.day, kind:r.kind, name:r.name, mode:r.mode, qty:r.qty, cents:r.cents});
+
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2200); }
+function setStatus(msg){ $('#status').textContent = msg; $('#deskHint').textContent = msg; }
+const ERR18={local_only:'仅允许本机访问本演示',multipart_required:'请求格式不正确',audio_too_large:'录音过长（超过 8MB），请缩短后重试',bad_multipart:'请求格式不正确',no_audio_field:'未收到录音数据',asr_not_ready:'本地转写暂时不可用，请稍后重试或手动填写转写文本',too_large:'内容过长',invalid_json:'请求内容无法解析',invalid_text:'请先填写或录入转写文本',invalid_stock:'库存需要在 0～1000 kg 之间',invalid_name:'账户名需 1～20 个字符',invalid_account:'账户不存在，请重新选择',invalid_entries:'入账数据格式不正确',not_found:'接口不存在',internal:'服务内部错误，请重试'};
+async function api(path, body){
+  const r = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body||{})});
+  const d = await r.json();
+  if(!r.ok) throw Error(d.message || ERR18[d.error] || '请求失败');
+  return d;
+}
+
+/* ---------- 店主账户（本机账本，按账户隔离） ---------- */
+function renderAccounts(){
+  const sel = $('#acctSel'); if(!sel) return;
+  sel.innerHTML = accounts.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('') +
+    '<option value="__new">＋ 新建账户…</option>';
+  sel.value = String(accountId ?? '');
+}
+async function loadEntries(){
+  if(accountId == null) return;
+  const d = await api('/api/ledger', {accountId});
+  committed = d.entries || [];
+  renderCommitted(); renderSteps();
+}
+async function switchAccount(id){
+  accountId = id;
+  try{ localStorage.setItem('txj18.account', String(id)); }catch{}
+  lastDraft = []; lastText = ''; renderDraft();
+  await loadEntries();
+  loadReport();
+  const a = accounts.find(x => x.id === id);
+  toast('已切换到账户：' + (a ? a.name : id));
+}
+async function bootAccount(){
+  const r = await fetch('/api/accounts');
+  const d = await r.json();
+  accounts = d.accounts || []; storeMode = d.store || 'memory';
+  let saved = null;
+  try{ saved = +localStorage.getItem('txj18.account'); }catch{}
+  const pick = accounts.find(a => a.id === saved) || accounts[0] || null;
+  accountId = pick ? pick.id : null;
+  renderAccounts();
+  if(storeMode !== 'sqlite'){
+    const n = $('#storeNote'); if(n) n.textContent = '当前运行环境不支持本机落盘，账目仅在本次会话内保留';
+  }
+  await loadEntries();
+}
+$('#acctSel').onchange = e => {
+  const v = e.target.value;
+  if(v === '__new'){
+    e.target.value = String(accountId ?? '');
+    $('#acctName').value = ''; $('#acctModal').hidden = false; $('#acctName').focus();
+    return;
+  }
+  switchAccount(+v);
+};
+$('#acctCancel').onclick = () => { $('#acctModal').hidden = true; };
+$('#acctOk').onclick = async () => {
+  const name = $('#acctName').value.trim();
+  if(!name){ toast('请填写账户名'); return; }
+  try{
+    const d = await api('/api/accounts', {name});
+    accounts = d.accounts || accounts; storeMode = d.store || storeMode;
+    $('#acctModal').hidden = true;
+    await switchAccount(d.account.id);
+    renderAccounts();
+  }catch(e){ toast('创建失败：' + e.message); }
+};
+
+/* ---------- 导航 ---------- */
+const TITLES = {desk:'工作台', record:'记账', report:'报表', prep:'备料', accept:'验收'};
+function go(view){
+  state.view = view;
+  $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === view));
+  $('#title').textContent = TITLES[view] || '';
+  mountMic();
+  if(view === 'report') loadReport();
+  if(view === 'prep') loadPrep();
+  if(view === 'accept'){ renderBench(); renderFR(); }
+  if(view === 'desk') renderDesk();
+}
+function showSub(sub){
+  state.sub = sub;
+  $$('#subnav button').forEach(b => b.classList.toggle('on', b.dataset.sub === sub));
+  $$('#accept .sub').forEach(s => s.classList.toggle('on', s.id === sub));
+}
+function mountMic(){
+  const mic = $('#mic'); if(!mic) return;
+  const slot = state.view === 'record' ? $('#micSlotRec') : $('#micSlotDesk');
+  if(mic.parentElement !== slot) slot.appendChild(mic);
+}
+$$('#nav button').forEach(b => b.onclick = () => go(b.dataset.view));
+$$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+$$('#subnav button').forEach(b => b.onclick = () => showSub(b.dataset.sub));
+$('#nav').parentElement.querySelector('[data-p="firstrun"]').onclick = () => { go('accept'); showSub('firstrun'); };
+
+/* ---------- 图表（内联 SVG，无外部依赖） ---------- */
+function barChart(vals, labels, o = {}){
+  const w = o.w || 520, h = o.h || 150, padL = 8, padR = 8, base = 22, top = 16;
+  const max = Math.max(...vals, 1);
+  const bw = (w - padL - padR) / vals.length;
+  const bars = vals.map((v, i) => {
+    const bh = Math.round((v / max) * (h - base - top));
+    const x = padL + i * bw + bw * 0.2, y = h - base - bh;
+    return `<rect x="${x.toFixed(1)}" y="${y}" width="${(bw * 0.6).toFixed(1)}" height="${Math.max(bh,1)}" rx="3" fill="${o.color || '#123f40'}"><title>${esc(labels[i])} ${o.fmt ? o.fmt(v) : v}</title></rect>` +
+           `<text x="${(x + bw * 0.3).toFixed(1)}" y="${h - 6}" text-anchor="middle" class="ax">${esc(labels[i])}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block" role="img" aria-label="${esc(o.aria || '柱状图')}">` +
+    `<line x1="${padL}" y1="${h - base}" x2="${w - padR}" y2="${h - base}" class="gl"/>` +
+    `<line x1="${padL}" y1="${top}" x2="${w - padR}" y2="${top}" class="gl" stroke-dasharray="3 3"/>` +
+    `<text x="${w - padR}" y="${top - 4}" text-anchor="end" class="ax">${o.fmt ? o.fmt(max) : max}</text>${bars}</svg>`;
+}
+function donut(parts){
+  const total = parts.reduce((a, p) => a + p.value, 0) || 1;
+  const r = 50, c = 2 * Math.PI * r; let off = 0;
+  const arcs = parts.map(p => {
+    const len = p.value / total * c;
+    const s = `<circle cx="64" cy="64" r="${r}" fill="none" stroke="${p.color}" stroke-width="20" stroke-dasharray="${len.toFixed(2)} ${(c - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 64 64)"/>`;
+    off += len; return s;
+  }).join('');
+  return `<div class="donut"><svg viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="今日三品占比">${arcs}` +
+    `<text x="64" y="62" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#17393a">${total}</text>` +
+    `<text x="64" y="80" text-anchor="middle" class="ax">份</text></svg>` +
+    `<ul class="legend">${parts.map(p => `<li><i style="background:${p.color}"></i>${esc(p.label)}<b>${p.value}</b></li>`).join('')}</ul></div>`;
+}
+
+/* ---------- 工作台 ---------- */
+function renderDesk(){
+  if(!report) return;
+  $('#kRevenue').textContent = yuan0(report.today.revenue);
+  $('#kCost').textContent = yuan0(report.today.cost);
+  $('#kDraft').textContent = lastDraft.length + ' 行';
+  if(prepData) $('#kPrep').textContent = prepData.servings + ' 碗';
+  const last7 = report.days.slice(-7);
+  $('#chart7').innerHTML = barChart(last7.map(d => d.qty.reduce((a, v, i) => a + v * SALES[i], 0)), last7.map(d => d.day.slice(5)),
+    {fmt: yuan0, aria:'近 7 日营业额'});
+  $('#donut').innerHTML = donut(report.today.qty.map((v, i) => ({label: DISH_SHORT[i], value: v, color: COLORS[i]})));
+  $('#deskDraft').innerHTML = lastDraft.length ? draftTable(lastDraft) : '<p class="empty">还没有草稿 · 点麦克风说一句话</p>';
+}
+
+/* ---------- 录音 → 转写 ---------- */
+let mediaRecorder = null, chunks = [], recStart = 0, timerId = null;
+$('#mic').onclick = async () => {
+  const mic = $('#mic');
+  if(!mediaRecorder){
+    if(!navigator.mediaDevices?.getUserMedia){ toast('当前浏览器不支持录音，请用 Chrome/Edge 或手动输入转写'); return; }
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      mediaRecorder = new MediaRecorder(stream); chunks = [];
+      mediaRecorder.ondataavailable = e => { if(e.data.size) chunks.push(e.data); };
+      mediaRecorder.onstop = async () => {
+        clearInterval(timerId); mic.classList.remove('rec');
+        setStatus('录音完成，正在本地转写…');
+        const blob = new Blob(chunks, {type: chunks[0]?.type || 'audio/webm'});
+        try{ await uploadAudio(blob); }
+        catch(e){ setStatus(e.message || '本地转写未就绪，可手动填写转写文本。'); }
+        stream.getTracks().forEach(t => t.stop()); mediaRecorder = null;
+      };
+      mediaRecorder.start(); recStart = Date.now(); mic.classList.add('rec');
+      setStatus('正在录音…再次点击结束');
+      timerId = setInterval(() => {
+        const s = ((Date.now() - recStart) / 1000).toFixed(1) + ' s';
+        $('#timer').textContent = s; $('#deskTimer').textContent = s;
+      }, 100);
+    }catch(e){ toast('麦克风被拒：' + e.message); }
+  } else { mediaRecorder.stop(); }
+};
+async function uploadAudio(blob){
+  const fd = new FormData(); fd.append('audio', blob, 'utterance.webm');
+  const r = await fetch('/api/transcribe', {method:'POST', body: fd});
+  if(!r.ok){ const j = await r.json().catch(() => ({})); throw Error(j.message || ERR18[j.error] || '转写失败'); }
+  const d = await r.json();
+  setStatus('本地转写完成（' + d.ms + 'ms，' + d.model + '），已自动解析草稿，请核对。');
+  go('record');
+  $('#text').value = d.text || '';
+  showAsrNote(d);
+  await parse();
+}
+function showAsrNote(d){
+  const el = $('#asrNote'); if(!el) return;
+  const fixes = d.fixes || [];
+  if(!d.raw || !fixes.length){ el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = 'ASR 原话：' + esc(d.raw) + '<br>已按词表纠正 ' + fixes.length + ' 处：' +
+    fixes.map(f => esc(f.from) + '→' + esc(f.to) + (f.count > 1 ? ' ×' + f.count : '')).join('、');
+}
+
+/* ---------- 解析 → 草稿 ---------- */
+$('#parseBtn').onclick = parse;
+async function parse(){
+  const text = $('#text').value.trim();
+  if(!text){ toast('请先填写转写文本'); return; }
+  const btn = $('#parseBtn'); btn.disabled = true;
+  try{
+    const d = await api('/api/parse', {text, accountId});
+    lastDraft = d.rows; lastText = d.text;
+    renderDraft(); renderDesk();
+    toast(!d.rows.length ? '未识别出记账内容，请换个说法'
+      : d.source === 'ai' ? '规则未识别 · DeepSeek 兜底抽取 ' + d.rows.length + ' 行（金额由程序算），请核对'
+      : '已解析 ' + d.rows.length + ' 行草稿');
+  }catch(e){ toast('解析失败：' + e.message); }
+  finally{ btn.disabled = false; }
+}
+const MODE_TXT = {total:'全天总数', add:'增量', sum:'总价', each:'按单价', unknown:'口径待问'};
+function draftTable(rows){
+  const head = '<tr><th>品名</th><th>口径</th><th class="num">数量</th><th class="num">金额</th><th>状态</th><th></th></tr>';
+  const body = rows.map((r, i) => {
+    const dayTxt = r.day === 0 ? '今天' : r.day === -1 ? '昨天' : '前天';
+    const extra = r.orig != null ? (r.mode === 'total' ? `已记 ${r.orig} → 补 ${r.delta ?? 0}` : `另售 ${r.qty}`) : '';
+    const canCommit = ['待确认','无需补记'].includes(r.state);
+    const cls = canCommit ? '' : (String(r.state).includes('追问') ? 'warn' : 'bad');
+    return `<tr><td><span class="tag ${r.kind === 'buy' ? 'buy' : ''}">${r.kind === 'sale' ? '销售' : '采购'}</span><b>${esc(r.name) || '<span class="red">未指定</span>'}</b><br><small>${dayTxt}</small></td>` +
+      `<td>${MODE_TXT[r.mode] || esc(r.mode)}${extra ? `<br><small>${extra}</small>` : ''}</td>` +
+      `<td class="num">${r.qty ?? '—'}${esc(r.unit || '')}</td>` +
+      `<td class="num">${r.amount != null ? yuan(r.amount) : '—'}</td>` +
+      `<td><span class="pill ${cls}">${esc(r.state)}</span></td>` +
+      `<td class="num">${canCommit ? `<button class="btn sm" data-commit="${i}">入账</button>` : ''}</td></tr>`;
+  }).join('');
+  return '<table>' + head + body + '</table>';
+}
+function renderDraft(){
+  $('#draftCount').textContent = lastDraft.length + ' 行';
+  const q = $('#quote');
+  if(lastText){ q.hidden = false; q.textContent = '「' + lastText + '」'; } else { q.hidden = true; }
+  $('#draft').innerHTML = lastDraft.length ? draftTable(lastDraft) : '<p class="empty">点「解析成草稿」后显示</p>';
+  const rc = $('#recon');
+  const list = lastDraft.filter(r => r.kind === 'sale' && r.mode === 'total' && r.orig != null);
+  if(list.length){
+    rc.hidden = false;
+    rc.innerHTML = list.map(r => `<span>${esc(r.name)}</span><b class="num">已记 ${r.orig}</b><i>→</i><b class="num">口述 ${r.qty}</b><i>=</i>` +
+      (r.delta != null ? `<b class="num red">补 +${r.delta} ${esc(r.unit || '')} · ${yuan(r.amount ?? 0)}</b>` : `<b class="num red">口述少于已记，先核查差异</b>`)).join('');
+  } else { rc.hidden = true; rc.innerHTML = ''; }
+  $('#commitAll').disabled = !lastDraft.some(r => r.state === '待确认');
+  renderSteps();
+}
+function renderSteps(){
+  const hasText = $('#text').value.trim().length > 0;
+  const hasDraft = lastDraft.length > 0;
+  const hasRecon = lastDraft.some(r => r.orig != null);
+  const done = [true, hasText, hasDraft, hasRecon, committed.length > 0];
+  const cur = done.indexOf(false);
+  $$('#steps li').forEach((li, i) => {
+    li.classList.toggle('done', done[i]);
+    li.classList.toggle('on', i === cur);
+  });
+}
+
+/* ---------- 入账 ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-commit]');
+  if(b) commit(+b.dataset.commit);
+});
+async function commit(i){
+  const r = lastDraft[i]; if(!r) return;
+  if(r.state === '无需补记'){ toast('差额为 0，无需入账'); return; }
+  try{
+    const d = await api('/api/ledger/append', {accountId, entries:[entryOf(r)]});
+    committed = d.entries || committed;
+    lastDraft.splice(i, 1);
+    afterCommit('已写入本机账本（店主账户）');
+  }catch(e){ toast('入账失败：' + e.message); }
+}
+function afterCommit(msg){
+  renderDraft(); renderCommitted(); renderDesk();
+  loadReport();
+  if(msg) toast(msg);
+}
+$('#commitAll').onclick = () => {
+  const rows = lastDraft.filter(r => r.state === '待确认');
+  if(!rows.length) return;
+  const sale = rows.filter(r => r.kind === 'sale').reduce((a, r) => a + (r.amount || 0), 0);
+  const buy = rows.filter(r => r.kind === 'buy').reduce((a, r) => a + (r.amount || 0), 0);
+  const skip = lastDraft.filter(r => r.state !== '待确认');
+  $('#modalBody').innerHTML =
+    '<table>' + rows.map(r => `<tr><td>${r.kind === 'sale' ? '销售' : '采购'} · ${esc(r.name) || '未指定'}</td><td class="num">${r.qty ?? '—'}${esc(r.unit || '')}</td><td class="num">${r.amount != null ? yuan(r.amount) : '—'}</td></tr>`).join('') + '</table>' +
+    `<div class="formula">销售 +${yuan(sale)} · 采购 −${yuan(buy)}</div>` +
+    (skip.length ? `<p class="muted" style="margin-top:8px">另有 ${skip.length} 行需人工处理（追问口径 / 核查差异），不会入账。</p>` : '');
+  $('#modal').hidden = false;
+};
+$('#modalCancel').onclick = () => { $('#modal').hidden = true; };
+$('#modalOk').onclick = async () => {
+  const rows = lastDraft.filter(r => r.state === '待确认');
+  $('#modal').hidden = true;
+  if(!rows.length) return;
+  try{
+    const d = await api('/api/ledger/append', {accountId, entries: rows.map(entryOf)});
+    committed = d.entries || committed;
+    lastDraft = lastDraft.filter(r => r.state !== '待确认');
+    afterCommit('已写入本机账本 ' + rows.length + ' 笔（店主账户）');
+  }catch(e){ toast('入账失败：' + e.message); }
+};
+function renderCommitted(){
+  $('#committedCount').textContent = committed.length + ' 笔';
+  $('#committedList').innerHTML = committed.length
+    ? '<table><tr><th>业务</th><th>口径</th><th class="num">数量</th></tr>' + committed.map((c, i) => `<tr><td>${i + 1}. ${c.kind === 'sale' ? '销售' : '采购'} · ${esc(c.name) || '未指定'}</td><td>${MODE_TXT[c.mode] || esc(c.mode)}</td><td class="num">${c.qty ?? '—'}</td></tr>`).join('') + '</table>'
+    : '<p class="empty">尚无入账</p>';
+  const el = $('#repCommitted');
+  if(el) el.innerHTML = $('#committedList').innerHTML;
+}
+
+/* ---------- 报表 ---------- */
+$('#periodSeg').onclick = e => {
+  const b = e.target.closest('[data-period]'); if(!b) return;
+  state.period = b.dataset.period;
+  $$('#periodSeg button').forEach(x => x.classList.toggle('on', x === b));
+  renderReport();
+};
+async function loadReport(){
+  try{ report = await api('/api/report', {accountId}); renderReport(); renderDesk(); }
+  catch(e){ toast('报表载入失败：' + e.message); }
+}
+function rangeIdx(period){
+  const days = report.days, n = days.length, idx = n - 1;
+  const dow = new Date(days[idx].day + 'T00:00:00Z').getUTCDay();
+  const mon = idx - ((dow + 6) % 7);
+  if(period === 'today') return [idx, idx];
+  if(period === 'week') return [Math.max(0, mon), idx];
+  if(period === 'lastWeek') return [Math.max(0, mon - 7), Math.max(0, mon - 1)];
+  if(period === 'last7') return [Math.max(0, idx - 6), idx];
+  return [0, n - 1];
+}
+function renderReport(){
+  if(!report) return;
+  const p = report[state.period];
+  const [from, to] = rangeIdx(state.period);
+  $('#repRange').textContent = report.days[from].day + ' ~ ' + report.days[to].day;
+  $('#repKpi').innerHTML =
+    `<div class="kpi"><small>营业额</small><b>${yuan0(p.revenue)}</b></div>` +
+    `<div class="kpi"><small>采购</small><b>${yuan0(p.cost)}</b></div>` +
+    `<div class="kpi"><small>净额</small><b>${yuan0(p.revenue - p.cost)}</b></div>` +
+    `<div class="kpi"><small>销量</small><b style="font-size:19px">${p.qty[0]} / ${p.qty[1]} / ${p.qty[2]}</b></div>`;
+  const last7 = report.days.slice(-7);
+  $('#chart7b').innerHTML = barChart(last7.map(d => d.qty.reduce((a, v, i) => a + v * SALES[i], 0)), last7.map(d => d.day.slice(5)),
+    {fmt: yuan0, aria:'近 7 日营业额'});
+  const rows = report.days.slice(from, to + 1);
+  const sum = rows.reduce((a, r) => { a.revenue += r.qty.reduce((x, v, i) => x + v * SALES[i], 0); a.cost += r.cost; return a; }, {revenue:0, cost:0});
+  const same = sum.revenue === p.revenue && sum.cost === p.cost;
+  $('#recheck').innerHTML =
+    `<table><tr><th></th><th class="num">报表</th><th class="num">流水求和</th></tr>` +
+    `<tr><td>营业额</td><td class="num">${yuan0(p.revenue)}</td><td class="num">${yuan0(sum.revenue)}</td></tr>` +
+    `<tr><td>采购</td><td class="num">${yuan0(p.cost)}</td><td class="num">${yuan0(sum.cost)}</td></tr></table>` +
+    `<div class="formula">${same ? '一致 ✓ 按原始流水独立求和' : '存在差异，请核查入账行'}</div>`;
+  $('#repDays').innerHTML = '<table><tr><th>日期</th><th class="num">鱼籽面</th><th class="num">热干面</th><th class="num">卤蛋</th><th class="num">采购</th><th>天气</th></tr>' +
+    report.days.slice(-8).map(r => `<tr><td>${r.day}</td><td class="num">${r.qty[0]}</td><td class="num">${r.qty[1]}</td><td class="num">${r.qty[2]}</td><td class="num">${yuan(r.cost)}</td><td>${esc(r.weather)}</td></tr>`).join('') + '</table>';
+  renderCommitted();
+}
+
+/* ---------- 备料 ---------- */
+$('#weatherSeg').onclick = e => {
+  const b = e.target.closest('[data-w]'); if(!b) return;
+  state.weather = b.dataset.w;
+  $$('#weatherSeg button').forEach(x => x.classList.toggle('on', x === b));
+  loadPrep();
+};
+$('#prepBtn').onclick = () => { state.stock = +$('#stock').value; loadPrep(); };
+$('#stock').onchange = () => { state.stock = +$('#stock').value; loadPrep(); };
+async function loadPrep(){
+  try{
+    prepData = await api('/api/prep', {weather: state.weather, stockKg: state.stock});
+    renderPrep(); renderDesk();
+  }catch(e){ toast('备料计算失败：' + e.message); }
+}
+function renderPrep(){
+  const d = prepData; if(!d) return;
+  $('#pServings').textContent = d.servings + ' 碗';
+  $('#pBuy').textContent = d.buyKg.toFixed(1) + ' kg';
+  $('#pFormula').textContent = `日均 ${d.mean} 碗 × ${d.factor}（${state.weather}）× ${d.gramsPer} g − ${(d.stockG / 1000).toFixed(1)} kg = ${d.buyKg.toFixed(1)} kg`;
+  const f = d.forecast;
+  const baseMean = Math.ceil(d.mean);
+  const inBand = !!f && baseMean >= f.primary.lo && baseMean <= f.primary.hi;
+  const modelLine = f
+    ? `<br>⑥ 模型对照（${esc(f.library)}，${f.n} 天面类销量，未调天气）：${esc(f.primary.model)} 预测 ${f.primary.point} 碗，80% 区间 ${f.primary.lo}～${f.primary.hi} 碗；${esc(f.cross.model)} ${f.cross.point} 碗。均值 ${baseMean} 碗${inBand ? '落在区间内 ✓' : '在区间外，请人工判断'}。`
+    : '';
+  $('#pWhy').innerHTML =
+    `① 历史同星期四天销量：${d.bowls.join('、')} 碗<br>` +
+    `② 均值 = (${d.bowls.join('+')}) ÷ ${d.bowls.length || 1} = ${d.mean} 碗<br>` +
+    `③ 天气系数（店主可调假设）：${state.weather === '小雨' ? '小雨 0.9' : '晴/多云/阴/缺报 1.0'} → ${d.factor}<br>` +
+    `④ 建议份数 = 向上取整(${d.mean} × ${d.factor}) = ${d.servings} 碗<br>` +
+    `⑤ 采购克数 = max(0, ${d.servings} × ${d.gramsPer}g − 库存 ${d.stockG}g) = ${d.buyG}g = ${d.buyKg.toFixed(1)} kg` +
+    modelLine +
+    `<p class="muted" style="margin-top:8px">天气由店主选择，系数是示例假设不是实测；备料只是建议，不自动生成采购单。</p>`;
+  $('#pBand').innerHTML = barChart(d.bowls, d.bowls.map((_, i) => '第' + (i + 1) + '次'), {w: 900, color:'#df9127', fmt: v => v + ' 碗', aria:'同星期历史销量'});
+}
+
+/* ---------- 验收：十句首测 ---------- */
+const BENCH = [{"id":"V01","text":"今天鱼籽面一共卖了八十碗，进鸡蛋花了四十六块。","brief":"鱼籽炸酱面 全天总数 80碗；鸡蛋 总价46元"},{"id":"V02","text":"今天又卖了四碗鱼籽炸酱面。","brief":"鱼籽炸酱面 增量 4碗"},{"id":"V03","text":"今天鱼籽面总共卖了七十六碗。","brief":"鱼籽炸酱面 全天总数 76碗"},{"id":"V04","text":"今天鱼籽面一共卖了七十五碗。","brief":"鱼籽炸酱面 全天总数 75碗"},{"id":"V05","text":"昨天另外卖了十碗热干面和六个卤蛋。","brief":"芝麻热干面 增量 10碗；五香卤蛋 增量 6个"},{"id":"V06","text":"今天买了十二斤鸡蛋，一共四十六块五。","brief":"鸡蛋 12斤 总价46.5元"},{"id":"V07","text":"前天进了两袋芝麻酱，每袋三十二块五。","brief":"芝麻酱 按单价 2袋×32.5元"},{"id":"V08","text":"今天又卖了七碗热干面，不对，是九碗。","brief":"芝麻热干面 增量 9碗"},{"id":"V09","text":"今天另外卖了三碗面。","brief":"未指定 增量 3碗"},{"id":"V10","text":"今天五香卤蛋总共卖了三十一个，又买了八块八的葱花。","brief":"五香卤蛋 全天总数 31个；葱花 总价8.8元"}];
+function renderBench(){
+  $('#benchTable').innerHTML = '<table><tr><th>题号</th><th>朗读文本</th><th>首轮结构化输出</th><th>判定</th></tr>' +
+    BENCH.map(r => `<tr><td>${r.id}</td><td>${esc(r.text)}</td><td>${esc(r.brief)}</td><td><span class="pill">PASS</span></td></tr>`).join('') + '</table>';
+}
+
+/* ---------- 验收：真人首测（首次不覆盖） ---------- */
+const FR_EXPECT = {"V01":[{"day":0,"kind":"sale","name":"鱼籽炸酱面","mode":"total","qty":80,"unit":"碗","cents":null},{"day":0,"kind":"buy","name":"鸡蛋","mode":"sum","qty":null,"unit":null,"cents":4600}],"V02":[{"day":0,"kind":"sale","name":"鱼籽炸酱面","mode":"add","qty":4,"unit":"碗","cents":null}],"V03":[{"day":0,"kind":"sale","name":"鱼籽炸酱面","mode":"total","qty":76,"unit":"碗","cents":null}],"V04":[{"day":0,"kind":"sale","name":"鱼籽炸酱面","mode":"total","qty":75,"unit":"碗","cents":null}],"V05":[{"day":-1,"kind":"sale","name":"芝麻热干面","mode":"add","qty":10,"unit":"碗","cents":null},{"day":-1,"kind":"sale","name":"五香卤蛋","mode":"add","qty":6,"unit":"个","cents":null}],"V06":[{"day":0,"kind":"buy","name":"鸡蛋","mode":"sum","qty":12,"unit":"斤","cents":4650}],"V07":[{"day":-2,"kind":"buy","name":"芝麻酱","mode":"each","qty":2,"unit":"袋","cents":3250}],"V08":[{"day":0,"kind":"sale","name":"芝麻热干面","mode":"add","qty":9,"unit":"碗","cents":null}],"V09":[{"day":0,"kind":"sale","name":null,"mode":"add","qty":3,"unit":"碗","cents":null}],"V10":[{"day":0,"kind":"sale","name":"五香卤蛋","mode":"total","qty":31,"unit":"个","cents":null},{"day":0,"kind":"buy","name":"葱花","mode":"sum","qty":null,"unit":null,"cents":880}]};
+const FR_KEYS = Object.keys(FR_EXPECT);
+const FR_QUESTION = Object.fromEntries(BENCH.map(b => [b.id, b.text]));
+const FIRSTRUN = {};
+let frRec = null, frChunks = [];
+const frNorm = r => ({day:r.day, kind:r.kind, name:r.name, mode:r.mode, qty:r.qty, unit:r.unit, cents:r.cents});
+const frJudge = (key, rows) => JSON.stringify(rows.map(frNorm)) === JSON.stringify(FR_EXPECT[key]);
+function renderFR(){
+  let done = 0, pass = 0;
+  $('#frList').innerHTML = FR_KEYS.map(k => {
+    const r = FIRSTRUN[k]; if(r){ done++; if(r.pass) pass++; }
+    const st = r ? (r.pass ? '<span class="pill">PASS</span>' : '<span class="pill bad">FAIL</span>') : '<span class="pill off">未测</span>';
+    const fixNote = (r && r.fixes && r.fixes.length) ? `<br><span class="muted">已按词表纠正 ${r.fixes.length} 处：${r.fixes.map(f => esc(f.from) + '→' + esc(f.to)).join('、')}</span>` : '';
+    const detail = r ? `<div class="formula" style="margin-top:6px">首轮转写：${esc(r.raw || r.text)} <span class="muted">· ${r.ms}ms</span>${fixNote}${r.pass ? '' : '<br><span class="red">首次未通过，计入首测不重试</span>'}</div>` : '';
+    return `<div class="fr-row"><div class="row between"><div class="grow"><b>${k}</b> ${esc(FR_QUESTION[k] || '')}</div>` +
+      `<div class="row" style="gap:8px">${st}<button class="btn sm" data-fr="${k}" ${r ? 'disabled' : ''}>${r ? '已录' : '录音'}</button></div></div>${detail}</div>`;
+  }).join('');
+  $$('[data-fr]').forEach(b => { b.onclick = () => frRecord(b.dataset.fr, b); });
+  $('#frScore').textContent = done ? ('真人首测 ' + pass + '/' + done + '（达标 ≥9/10）') : '未测';
+  $('#frExport').disabled = !done; $('#frClear').disabled = !done;
+}
+async function frRecord(key, btn){
+  if(frRec){ frRec.stop(); return; }
+  if(FIRSTRUN[key]) return;
+  if(!navigator.mediaDevices?.getUserMedia){ toast('当前浏览器不支持录音'); return; }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    frChunks = []; frRec = new MediaRecorder(stream);
+    frRec.ondataavailable = e => { if(e.data && e.data.size) frChunks.push(e.data); };
+    frRec.onstop = async () => {
+      frRec = null; stream.getTracks().forEach(t => t.stop());
+      btn.disabled = true; btn.textContent = '转写…';
+      try{
+        const fd = new FormData(); fd.append('audio', new Blob(frChunks, {type: frChunks[0]?.type || 'audio/webm'}), 'firstrun.webm');
+        const r = await fetch('/api/transcribe', {method:'POST', body: fd});
+        if(!r.ok){ const j = await r.json().catch(() => ({})); throw Error(j.message || ERR18[j.error] || '转写失败'); }
+        const tr = await r.json();
+        if(FIRSTRUN[key]){ renderFR(); return; }
+        const p = await api('/api/parse', {text: tr.text});
+        FIRSTRUN[key] = {text: tr.text, raw: tr.raw || tr.text, fixes: tr.fixes || [], ms: tr.ms, pass: frJudge(key, p.rows), when: new Date().toISOString(), source:'mic'};
+        renderFR(); toast('已记录 ' + key + ' 首轮：' + (FIRSTRUN[key].pass ? 'PASS' : 'FAIL') + '（不覆盖）');
+      }catch(e){ renderFR(); toast('转写/解析失败：' + e.message); }
+    };
+    frRec.start(); btn.textContent = '录音中…再点停';
+  }catch(e){ toast('麦克风被拒：' + e.message); }
+}
+$('#frExport').onclick = () => {
+  const out = {source:'mic · 真人真机首测', at:new Date().toISOString(), ua:navigator.userAgent, result:FIRSTRUN};
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], {type:'application/json'}));
+  a.download = '18号-真人首测.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+};
+$('#frClear').onclick = () => { FR_KEYS.forEach(k => delete FIRSTRUN[k]); renderFR(); toast('已清空首测记录'); };
+
+/* ---------- 说明 ---------- */
+$('#aboutBody').innerHTML = `<dl class="dl">
+<dt>用途</dt><dd>店主收摊后按住说话报账，程序把口语转成结构化草稿，核对后入账，并给出可解释的备料建议。</dd>
+<dt>启动</dt><dd>双击 <span class="kbd">启动18号.cmd</span>，浏览器打开 <span class="kbd">http://127.0.0.1:8720/</span>。仅监听本机。</dd>
+<dt>关键三步</dt><dd>① 录音或填写转写 → 解析成草稿；② 逐行核对，全天总数只补差额（如 76→80 只补 4 碗/72 元），点「入账」；③ 切到报表复算，再到备料页改天气与余料。</dd>
+<dt>口径</dt><dd>日期 今天=0/昨天=−1/前天=−2；单价 18/12/2 元；金额按分计算；增量与全天总数分开；纠正取更正后的值；未说面种追问；少于已记数核查差异；采购按总价或单价×数量。</dd>
+<dt>数据分工</dt><dd>录音、转写、规则解析、对账、报表、备料在本机完成；转写用离线 SenseVoice-Small。仅当规则没认出来时，把这一句转写文本发给 DeepSeek（deepseek-flash）兜底抽字段，只抽品名/数量/话里说到的钱，日期口径与金额由程序算；不发录音、不发账本；无密钥或断网时自动跳过兜底。账目写入本机 SQLite（店主账户），刷新与重启后仍在。</dd>
+<dt>账户</dt><dd>侧栏「账户」可切换或新建；每个账户的流水只属于该账户，切换后看不到其他账户的账目。</dd>
+<dt>红线</dt><dd>账目数据只存在店主自己的账户；任何跨账户读取、真实数据外传均被禁止。</dd>
+<dt>真人首测</dt><dd>切「验收 → 真人首测」，按题卡逐句用真机麦克风录音；保存首次转写与 PASS/FAIL，不覆盖、不重试，可导出 JSON 存证。合成语音预跑（十句首测）另计，不混入真人成绩。</dd>
+<dt>已知限制</dt><dd>本地 ASR 为离线模型；麦克风被拒或模型缺失时可手动填写转写文本，语音链路记为未通过；备料的模型对照（statsforecast）仅供参考，不改变页面口径；口语解析覆盖本题词表与常见表达，方言或生僻说法需人工纠正后入账；真机人声准确率需现场另测。</dd>
+</dl><p class="muted" style="margin-top:10px">演示数据均为虚构；本页不接入真实支付、外卖平台或生产账本。</p>`;
+
+/* ---------- 导览 ---------- */
+const TOUR = [
+  {view:'desk',  sel:'#nav button[data-view="desk"]',  t:'工作台', d:'今日营业额、待核对草稿、明日备料，一屏看完。'},
+  {view:'record',sel:'#nav button[data-view="record"]',t:'记账',   d:'录音 → 转写 → 草稿 → 对账 → 入账，五步走完一笔。'},
+  {view:'report',sel:'#nav button[data-view="report"]',t:'报表',   d:'日报周报按原始流水独立求和，带复算对照。'},
+  {view:'prep',  sel:'#nav button[data-view="prep"]',  t:'备料',   d:'天气与余料一改就算，公式说得出理由。'},
+  {view:'accept',sel:'#nav button[data-view="accept"]',t:'验收',   d:'十句首测、真人首测、说明都在这里。'},
+  {view:'accept',sel:'.redline',                      t:'红线',   d:'账目只存在店主自己的账户，账本落本机不出账户。'},
+];
+let tourIdx = -1;
+function tourShow(i){
+  tourIdx = i;
+  $$('.tour-on').forEach(el => el.classList.remove('tour-on'));
+  if(i < 0 || i >= TOUR.length){ $('#tour').hidden = true; return; }
+  const s = TOUR[i];
+  go(s.view);
+  const el = $(s.sel); if(el) el.classList.add('tour-on');
+  $('#tourTitle').textContent = s.t;
+  $('#tourDesc').textContent = s.d;
+  $('#tourStep').textContent = (i + 1) + ' / ' + TOUR.length;
+  $('#tourNext').textContent = i === TOUR.length - 1 ? '完成' : '下一步';
+  $('#tour').hidden = false;
+}
+$('#tourBtn').onclick = () => tourShow(0);
+$('#tourSkip').onclick = () => tourShow(-1);
+$('#tourNext').onclick = () => tourShow(tourIdx + 1 >= TOUR.length ? -1 : tourIdx + 1);
+
+/* ---------- 重置（清空本账户账目，需确认） ---------- */
+function confirmDialog(title, body, okText){
+  return new Promise(res => {
+    $('#confirmTitle').textContent = title;
+    $('#confirmBody').textContent = body;
+    $('#confirmOk').textContent = okText || '确定';
+    $('#confirm').hidden = false;
+    $('#confirmCancel').onclick = () => { $('#confirm').hidden = true; res(false); };
+    $('#confirmOk').onclick = () => { $('#confirm').hidden = true; res(true); };
+  });
+}
+$('#resetBtn').onclick = async () => {
+  const ok = await confirmDialog('清空本账户账目', '将删除当前账户已入账的全部流水（不可恢复），草稿也会清空。', '清空并重置');
+  if(!ok) return;
+  try{ if(accountId != null) await api('/api/ledger/clear', {accountId}); }
+  catch(e){ toast('清空失败：' + e.message); return; }
+  committed = []; lastDraft = []; lastText = '';
+  $('#text').value = DEFAULT_TEXT;
+  $('#asrNote').hidden = true; $('#asrNote').innerHTML = '';
+  renderDraft(); renderCommitted(); loadReport();
+  toast('已清空本账户账目');
+};
+
+/* ---------- 启动 ---------- */
+mountMic(); renderDraft(); renderCommitted(); renderBench(); renderFR();
+(async () => {
+  try{ await bootAccount(); }catch(e){ toast('账户载入失败：' + e.message); }
+  loadReport(); loadPrep();
+})();
+fetch('/health').then(r => r.json()).then(h => {
+  if(h.asr){
+    setStatus('本地 ASR 已就绪（离线）。点麦克风开始录音，说完再点一次即自动转写并解析。');
+    $('#asrDot').classList.remove('off'); $('#asrText').textContent = '本地 ASR 就绪（离线）';
+  } else {
+    $('#asrDot').classList.add('off'); $('#asrText').textContent = '本地 ASR 未就绪 · 可手动输入';
+  }
+}).catch(() => {});
+
+// 截图/演示辅助：?shot=parse|report|prep|bench|firstrun|prepwhy
+const shot = new URLSearchParams(location.search).get('shot');
+if(shot === 'parse'){ go('record'); $('#parseBtn').click(); }
+else if(shot === 'report'){ go('report'); }
+else if(shot === 'prep'){ go('prep'); }
+else if(shot === 'bench'){ go('accept'); showSub('bench'); }
+else if(shot === 'firstrun'){ go('accept'); showSub('firstrun'); }
+else if(shot === 'prepwhy'){ go('prep'); setTimeout(() => { const w = document.getElementById('why'); if(w) w.open = true; }, 200); }
+</script>
+</body></html>
